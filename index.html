@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11101b">
+<title>DreamLab™ | Visele tale. Universul tău.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#11101b;
+  --panel:#1b1928;
+  --panel2:#242137;
+  --lav:#c9b8f5;
+  --pink:#e8c9e6;
+  --white:#f7f3ff;
+  --muted:#a9a2bb;
+  --line:rgba(222,210,255,.13);
+  --gold:#e6d5bd;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#171523;border-right:1px solid var(--line);padding:27px 18px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5}
+.brand{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:.5px;margin:4px 0 5px}
+.brand span{color:var(--lav)}
+.tagline{font-size:10px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase;margin-bottom:34px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#77718d;margin:22px 10px 10px;text-transform:uppercase}
+.nav-btn{width:100%;border:0;background:transparent;color:var(--muted);padding:12px 13px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;margin:3px 0;font-size:13px}
+.nav-btn:hover,.nav-btn.active{background:linear-gradient(100deg,rgba(201,184,245,.19),rgba(201,184,245,.05));color:white}
+.nav-btn.active{border-left:3px solid var(--lav)}
+.nav-icon{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+.main{margin-left:245px;width:calc(100% - 245px);padding:25px 35px 55px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.top-left{font-size:12px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:13px}
+.icon-btn{background:var(--panel);border:1px solid var(--line);border-radius:50%;width:39px;height:39px;color:white}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d9c7f5,#8e7ab9);display:grid;place-items:center;color:#282037;font-weight:700}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:'Playfair Display',serif;font-size:36px;font-weight:500;margin-bottom:9px}
+h2{font-family:'Playfair Display',serif;font-weight:500;font-size:26px}
+h3{font-size:15px}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--lav);text-transform:uppercase;margin-bottom:13px}
+.hero{background:radial-gradient(ellipse at 80% 20%,rgba(181,150,230,.3),transparent 42%),linear-gradient(115deg,#30253e,#1e1b31 60%,#29213d);border:1px solid rgba(220,200,255,.2);border-radius:23px;padding:35px;min-height:250px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative}
+.hero-copy{max-width:510px;position:relative;z-index:1}
+.hero h1{font-size:42px}
+.hero p{color:#d4cce1;line-height:1.7;font-size:13px;max-width:420px}
+.hero-art{font-size:115px;filter:drop-shadow(0 0 25px rgba(205,180,255,.4));padding:10px 35px}
+.primary,.secondary,.ghost{border-radius:11px;padding:12px 18px;border:0;font-weight:600;font-size:12px}
+.primary{background:linear-gradient(110deg,#d9c5f6,#b6a0e6);color:#241b35}
+.primary:hover{filter:brightness(1.08)}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}
+.ghost{background:transparent;color:var(--lav);border:1px solid rgba(201,184,245,.4)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 0 16px}
+.section-head h2{font-size:23px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:19px;min-width:0}
+.card:hover{border-color:rgba(201,184,245,.45)}
+.category-card{cursor:pointer;min-height:155px;position:relative;overflow:hidden}
+.category-card .symbol{font-size:28px;margin-bottom:15px}
+.category-card h3{margin:0 0 7px}
+.category-card p{color:var(--muted);font-size:11px;line-height:1.6;margin:0}
+.category-card .arrow{position:absolute;right:17px;top:17px;color:var(--lav)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}
+.stat strong{display:block;font-size:22px;margin:7px 0}
+.stat span{font-size:11px;color:var(--muted)}
+.pill{display:inline-block;background:rgba(201,184,245,.13);color:var(--lav);border:1px solid rgba(201,184,245,.2);border-radius:30px;padding:6px 10px;font-size:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dream-card{display:flex;align-items:center;gap:13px;margin:12px 0}
+.dream-thumb{width:55px;height:55px;flex-shrink:0;border-radius:13px;background:linear-gradient(135deg,#55416e,#b79bd8);display:grid;place-items:center;font-size:24px}
+.dream-card h3{margin:0 0 5px}
+.dream-card p{font-size:11px;color:var(--muted);margin:0}
+.field{margin:17px 0}
+.field label{display:block;color:#d9d2e8;font-size:12px;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;background:#151321;border:1px solid var(--line);color:white;padding:13px;border-radius:10px;outline:none}
+.field textarea{min-height:100px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--lav)}
+.field select option{background:#211d30}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:25px;font-size:11px}
+.chip.selected{background:rgba(201,184,245,.2);border-color:var(--lav);color:white}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.preview-box{background:linear-gradient(140deg,#332742,#1d1b2c);border:1px solid var(--line);border-radius:17px;padding:25px;margin-top:20px}
+.preview-box h2{margin-bottom:10px}
+.device{background:linear-gradient(135deg,#292139,#191827);border:1px solid rgba(201,184,245,.22);border-radius:18px;padding:22px}
+.device-orb{width:100px;height:100px;border-radius:50%;margin:12px auto 20px;background:radial-gradient(circle,#fff 0%,#d9c5f6 35%,#9b83c6 65%,transparent 72%);box-shadow:0 0 40px rgba(201,184,245,.3)}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.mode{border:1px solid var(--line);background:var(--panel);padding:14px 8px;border-radius:12px;text-align:center;color:var(--muted);font-size:11px}
+.mode.selected{border-color:var(--lav);background:rgba(201,184,245,.14);color:white}
+.list-item{padding:14px 0;border-bottom:1px solid var(--line)}
+.list-item:last-child{border:0}
+.small{font-size:11px;color:var(--muted)}
+.empty{padding:35px;text-align:center;color:var(--muted);font-size:13px}
+.mobile-header{display:none}
+.bottom-nav{display:none}
+.toast{position:fixed;bottom:25px;right:25px;background:#d9c5f6;color:#241b35;padding:13px 20px;border-radius:12px;font-size:12px;font-weight:600;z-index:20;display:none}
+@media(max-width:900px){
+.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-art{font-size:80px;padding:5px}
+}
+@media(max-width:650px){
+.sidebar{display:none}
+.main{margin:0;width:100%;padding:18px 17px 90px}
+.topbar{margin-bottom:23px}
+.mobile-header{display:block;font-family:'Playfair Display',serif;font-size:22px}
+.top-left{display:none}
+.hero{padding:24px;min-height:230px}
+.hero h1{font-size:32px}
+.hero-art{font-size:55px;padding:0}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-card{padding:14px;min-height:150px}
+.stats{gap:8px}
+.stat{padding:13px}
+.form-grid{grid-template-columns:1fr}
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(23,21,35,.97);border-top:1px solid var(--line);padding:8px 3px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}
+.bottom-nav button{background:none;border:0;color:var(--muted);font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.bottom-nav button span{font-size:19px}
+.bottom-nav button.active{color:var(--lav)}
+h1{font-size:30px}
+.section-head h2{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Dream<span>Lab</span>™</div>
+  <div class="tagline">Visele tale. Universul tău.</div>
+  <div class="nav-label">Spațiul meu</div>
+  <button class="nav-btn active" data-page="home"><span class="nav-icon">⌂</span> Acasă</button>
+  <button class="nav-btn" data-page="explore"><span class="nav-icon">✧</span> Explorează</button>
+  <button class="nav-btn" data-page="create"><span class="nav-icon">✚</span> Creează un vis</button>
+  <button class="nav-btn" data-page="mydreams"><span class="nav-icon">◈</span> Visele mele</button>
+  <div class="nav-label">Descoperă</div>
+  <button class="nav-btn" data-page="books"><span class="nav-icon">▤</span> Cărți</button>
+  <button class="nav-btn" data-page="movies"><span class="nav-icon">▣</span> Filme</button>
+  <button class="nav-btn" data-page="mood"><span class="nav-icon">☾</span> Mood Dreams</button>
+  <button class="nav-btn" data-page="together"><span class="nav-icon">♧</span> Dream Together</button>
+  <button class="nav-btn" data-page="market"><span class="nav-icon">◇</span> Marketplace</button>
+  <div class="nav-label">Experiența mea</div>
+  <button class="nav-btn" data-page="journal"><span class="nav-icon">✎</span> Jurnalul viselor</button>
+  <button class="nav-btn" data-page="tracker"><span class="nav-icon">◷</span> Monitorizarea somnului</button>
+  <button class="nav-btn" data-page="device"><span class="nav-icon">◉</span> Perna mea</button>
+  <div class="sidebar-bottom">
+    <button class="nav-btn" data-page="profile"><span class="nav-icon">◎</span> Profil și setări</button>
+    <div class="small" style="padding:12px">DreamLab™ · Versiunea 1.0</div>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div>
+    <div class="mobile-header">DreamLab™</div>
+    <div class="top-left">UNIVERSUL TĂU PERSONAL DE VISE</div>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" onclick="showPage('journal')" title="Jurnalul viselor">✎</button>
+    <button class="icon-btn" onclick="showPage('device')" title="Dispozitiv">◉</button>
+    <div class="avatar">A</div>
+  </div>
+</header>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">O lume nouă te așteaptă</div>
+      <h1>Visele tale.<br><span style="color:var(--lav)">Universul tău.</span></h1>
+      <p>Bine ai venit în propriul tău spațiu al viselor. Explorează lumi noi, creează experiențe unice și lasă-ți imaginația să te ghideze.</p>
+      <button class="primary" onclick="showPage('create')">Creează-ți visul&nbsp; ↗</button>
+    </div>
+    <div class="hero-art">☾</div>
+  </div>
+
+  <div class="section-head"><h2>Explorează universurile viselor</h2><button class="ghost" onclick="showPage('explore')">Vezi toate ↗</button></div>
+  <div class="grid">
+    <div class="card category-card" onclick="showPage('books')"><span class="arrow">↗</span><div class="symbol">📖</div><h3>Cărți</h3><p>Pășește în universurile tale literare preferate.</p></div>
+    <div class="card category-card" onclick="showPage('movies')"><span class="arrow">↗</span><div class="symbol">🎬</div><h3>Filme</h3><p>Explorează povești dincolo de ecran.</p></div>
+    <div class="card category-card" onclick="showPage('create')"><span class="arrow">↗</span><div class="symbol">✧</div><h3>Dream AI Studio</h3><p>Creează un vis pornind de la imaginația ta.</p></div>
+    <div class="card category-card" onclick="showPage('mood')"><span class="arrow">↗</span><div class="symbol">☾</div><h3>Mood Dreams</h3><p>Alege emoția. Descoperă universul.</p></div>
+    <div class="card category-card" onclick="showPage('together')"><span class="arrow">↗</span><div class="symbol">♧</div><h3>Dream Together</h3><p>Creează o experiență comună alături de cineva.</p></div>
+    <div class="card category-card" onclick="showPage('market')"><span class="arrow">↗</span><div class="symbol">◇</div><h3>Dream Marketplace</h3><p>Descoperă experiențe create de comunitate.</p></div>
+  </div>
+
+  <div class="section-head"><h2>Spațiul tău Dream</h2><span class="pill">PANOU PERSONAL</span></div>
+  <div class="grid">
+    <div class="card stat"><span class="small">Vise salvate</span><strong id="dreamCount">0</strong><span>Colecția ta personală</span></div>
+    <div class="card stat"><span class="small">Starea pernei</span><strong style="font-size:17px">Neconectată</strong><span>Interfață demonstrativă</span></div>
+    <div class="card stat"><span class="small">Abonament</span><strong style="font-size:20px">Free</strong><span>Planul tău actual</span></div>
+  </div>
+  <div class="section-head"><h2>Creații recente</h2><button class="ghost" onclick="showPage('mydreams')">Visele mele ↗</button></div>
+  <div class="card" id="recentDreams"><div class="empty">Colecția ta de vise își așteaptă prima poveste.</div></div>
+</section>
+
+<section class="page" id="explore">
+  <div class="eyebrow">Descoperă următoarea ta experiență</div><h1>Explorează</h1>
+  <p class="subtitle">Fiecare vis începe cu o idee. Alege un univers și transformă-l în propriul tău spațiu.</p>
+  <div class="grid" style="margin-top:25px">
+    <div class="card category-card" onclick="showPage('books')"><div class="symbol">📖</div><h3>Universuri literare</h3><p>Explorează personaje, locuri și povești inspirate din cărți.</p></div>
+    <div class="card category-card" onclick="showPage('movies')"><div class="symbol">🎞️</div><h3>Universuri cinematografice</h3><p>Descoperă noi posibilități în lumi inspirate din filme.</p></div>
+    <div class="card category-card" onclick="showPage('mood')"><div class="symbol">🌙</div><h3>Colecții Mood</h3><p>Găsește o experiență care se potrivește stării tale.</p></div>
+    <div class="card category-card" onclick="showPage('market')"><div class="symbol">✧</div><h3>Vise din comunitate</h3><p>Explorează experiențe distribuite de alți creatori.</p></div>
+  </div>
+</section>
+
+<section class="page" id="create">
+  <div class="eyebrow">Dream AI Studio</div><h1>Proiectează-ți visul.</h1>
+  <p class="subtitle">Construiește-ți propriul univers. Alege detaliile și creează o experiență care te reprezintă.</p>
+  <div class="card" style="margin-top:25px">
+    <div class="field"><label>Titlul visului</label><input id="dreamTitle" placeholder="ex. O noapte în Paris"></div>
+    <div class="field"><label>Descrie universul visului tău</label><textarea id="dreamPrompt" placeholder="Descrie lumea pe care vrei să o explorezi, oamenii pe care vrei să îi întâlnești și ce se întâmplă acolo..."></textarea></div>
+    <div class="form-grid">
+      <div class="field"><label>Decorul</label><select id="dreamSetting"><option>Pădure fermecată</option><option>Paris, noaptea</option><option>Univers cosmic</option><option>Paradis oceanic</option><option>Regat medieval</option><option>Oraș modern</option><option>Propria mea lume</option></select></div>
+      <div class="field"><label>Atmosfera</label><select id="dreamAtmosphere"><option value="Magical">Magică</option><option value="Peaceful">Liniștită</option><option value="Romantic">Romantică</option><option value="Adventurous">Aventuroasă</option><option value="Nostalgic">Nostalgică</option><option value="Mysterious">Misterioasă</option><option value="Luxury">Luxoasă</option></select></div>
+    </div>
+    <div class="field"><label>Alege-ți experiența</label><div class="chips" id="moodChips">
+      <button class="chip selected" onclick="chooseChip(this)">Magică</button><button class="chip" onclick="chooseChip(this)">Liniștită</button><button class="chip" onclick="chooseChip(this)">Romantică</button><button class="chip" onclick="chooseChip(this)">Fericită</button><button class="chip" onclick="chooseChip(this)">Aventuroasă</button><button class="chip" onclick="chooseChip(this)">Nostalgică</button>
+    </div></div>
+    <div class="form-grid">
+      <div class="field"><label>Durata visului</label><select id="dreamDuration"><option>15 minute</option><option>30 de minute</option><option>45 de minute</option><option>60 de minute</option></select></div>
+      <div class="field"><label>Modul experienței</label><select id="dreamMode"><option>Dream Mode</option><option>Ambient Mode</option><option>Standard Mode</option></select></div>
+    </div>
+    <button class="primary" onclick="generateDream()">Creează previzualizarea visului ✧</button>
+  </div>
+  <div class="preview-box" id="dreamPreview" style="display:none">
+    <div class="eyebrow">Previzualizarea experienței tale</div><h2 id="previewTitle"></h2>
+    <p class="subtitle" id="previewText"></p>
+    <div class="row" style="flex-wrap:wrap;margin-top:20px">
+      <button class="secondary" onclick="saveDream()">♡ Salvează în Visele mele</button>
+      <button class="primary" onclick="sendToPillow()">Trimite către pernă ↗</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="books">
+  <div class="eyebrow">Universuri literare de vis</div><h1>Cărți</h1>
+  <p class="subtitle">Cum ar fi dacă ai putea păși în paginile poveștii tale preferate?</p>
+  <div class="grid" style="margin-top:25px">
+    <div class="card category-card" onclick="selectUniverse('Mândrie și prejudecată')"><div class="symbol">🌹</div><h3>Mândrie și prejudecată</h3><p>Peisaje romantice englezești și săli de bal elegante.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Un mister gotic')"><div class="symbol">🕯️</div><h3>Mistere gotice</h3><p>Conace vechi și secrete misterioase.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Regat fantastic')"><div class="symbol">🏰</div><h3>Regate fantastice</h3><p>Tărâmuri magice și aventuri extraordinare.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Un roman romantic')"><div class="symbol">📜</div><h3>Povești romantice</h3><p>Descoperă propria ta versiune a unei povești de iubire.</p></div>
+  </div>
+  <button class="primary" style="margin-top:20px" onclick="showPage('create')">Personalizează un vis literar ↗</button>
+</section>
+
+<section class="page" id="movies">
+  <div class="eyebrow">Universuri cinematografice de vis</div><h1>Filme</h1>
+  <p class="subtitle">Intră într-un univers cinematografic și imaginează-ți o poveste diferită.</p>
+  <div class="grid" style="margin-top:25px">
+    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic fantastic')"><div class="symbol">🐉</div><h3>Fantezie</h3><p>Magie, creaturi mitice și noi aventuri.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic romantic')"><div class="symbol">🎞️</div><h3>Romantism</h3><p>Locuri de neuitat și povești emoționante.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Un univers science-fiction')"><div class="symbol">🚀</div><h3>Science-fiction</h3><p>Explorează lumi îndepărtate și necunoscutul.</p></div>
+    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic misterios')"><div class="symbol">🔮</div><h3>Mister</h3><p>Secrete, suspans și finaluri neașteptate.</p></div>
+  </div>
+  <button class="primary" style="margin-top:20px" onclick="showPage('create')">Creează un vis inspirat din filme ↗</button>
+</section>
+
+<section class="page" id="mood">
+  <div class="eyebrow">Alege ce vrei să simți</div><h1>Mood Dreams</h1>
+  <p class="subtitle">Pornește de la o emoție. Lasă DreamLab să creeze atmosfera potrivită.</p>
+  <div class="grid" style="margin-top:25px">
+    <div class="card category-card" onclick="moodChoice('Peaceful')"><div class="symbol">☁️</div><h3>Liniște</h3><p>Peisaje calme și atmosfere delicate.</p></div>
+    <div class="card category-card" onclick="moodChoice('Romantic')"><div class="symbol">🌷</div><h3>Romantism</h3><p>Lumini blânde și momente de neuitat.</p></div>
+    <div class="card category-card" onclick="moodChoice('Happy')"><div class="symbol">☀️</div><h3>Bucurie</h3><p>Lumi colorate și experiențe pline de veselie.</p></div>
+    <div class="card category-card" onclick="moodChoice('Adventurous')"><div class="symbol">🌌</div><h3>Aventură</h3><p>Descoperă locuri și posibilități noi.</p></div>
+    <div class="card category-card" onclick="moodChoice('Magical')"><div class="symbol">✨</div><h3>Magie</h3><p>Locuri fermecate și povești extraordinare.</p></div>
+    <div class="card category-card" onclick="moodChoice('Nostalgic')"><div class="symbol">🌙</div><h3>Nostalgie</h3><p>Emoții familiare și amintiri frumoase.</p></div>
+  </div>
+</section>
+
+<section class="page" id="together">
+  <div class="eyebrow">Imaginație împărtășită</div><h1>Dream Together</h1>
+  <p class="subtitle">Creează o poveste comună. Fiecare participant își poate personaliza propriul personaj și poate contribui la experiență.</p>
+  <div class="card" style="margin-top:25px">
+    <div class="field"><label>Titlul visului comun</label><input id="togetherTitle" placeholder="Aventura noastră fantastică"></div>
+    <div class="field"><label>Invită un prieten</label><input id="friendName" placeholder="Introdu un nume de utilizator sau o adresă de e-mail"></div>
+    <div class="field"><label>Alege un univers comun</label><select id="togetherWorld"><option>Aventură fantastică</option><option>Evadare romantică</option><option>Călătorie în timp</option><option>Oraș magic</option></select></div>
+    <button class="primary" onclick="createTogether()">Creează experiența comună ↗</button>
+  </div>
+  <div class="preview-box"><h3>Cum funcționează</h3><p class="subtitle">1. Creează un scenariu comun. 2. Invită un alt participant. 3. Personalizați-vă personajele. 4. Colaborați la poveste și salvați colecția comună.</p><span class="pill">EXPERIENȚĂ COLABORATIVĂ</span></div>
+</section>
+
+<section class="page" id="market">
+  <div class="eyebrow">Explorează · Distribuie · Descoperă</div><h1>Dream Marketplace</h1>
+  <p class="subtitle">O colecție de experiențe onirice create de comunitatea DreamLab.</p>
+  <div class="grid" style="margin-top:25px">
+    <div class="card"><div class="symbol">🌸</div><span class="pill">ÎN TENDINȚE</span><h3 style="margin-top:12px">Grădina secretă</h3><p class="small">O evadare botanică liniștitoare.</p><div class="row"><span class="small">De DreamCreator</span><button class="ghost" onclick="useExperience('Grădina secretă')">Explorează</button></div></div>
+    <div class="card"><div class="symbol">🌌</div><span class="pill">RECOMANDAREA EDITORULUI</span><h3 style="margin-top:12px">Dincolo de stele</h3><p class="small">O călătorie printr-un univers cosmic.</p><div class="row"><span class="small">De LunaStudio</span><button class="ghost" onclick="useExperience('Dincolo de stele')">Explorează</button></div></div>
+    <div class="card"><div class="symbol">🏛️</div><span class="pill">NOU</span><h3 style="margin-top:12px">Miezul nopții în Paris</h3><p class="small">Un oraș elegant după lăsarea întunericului.</p><div class="row"><span class="small">De AtelierDream</span><button class="ghost" onclick="useExperience('Miezul nopții în Paris')">Explorează</button></div></div>
+  </div>
+  <div class="preview-box"><h3>Colecțiile creatorilor</h3><p class="subtitle">Descoperă, salvează și distribuie experiențe. Marketplace-ul este conceput pentru a susține creatorii din comunitate și colecțiile tematice.</p></div>
+</section>
+
+<section class="page" id="mydreams">
+  <div class="eyebrow">Biblioteca ta personală</div><h1>Visele mele</h1>
+  <p class="subtitle">Scenariile tale salvate, gata să fie retrăite, refăcute sau continuate.</p>
+  <div class="card" style="margin-top:24px" id="dreamLibrary"><div class="empty">Nu ai încă vise salvate. Creează prima ta experiență.</div></div>
+  <button class="primary" style="margin-top:18px" onclick="showPage('create')">Creează un vis nou +</button>
+</section>
+
+<section class="page" id="journal">
+  <div class="eyebrow">Spațiul tău privat</div><h1>Jurnalul viselor</h1>
+  <p class="subtitle">Înregistrează-ți experiențele, gândurile și amintirile.</p>
+  <div class="card" style="margin-top:24px">
+    <div class="field"><label>Titlul însemnării</label><input id="journalTitle" placeholder="Un vis pe care vreau să mi-l amintesc"></div>
+    <div class="field"><label>Însemnarea ta</label><textarea id="journalText" placeholder="Scrie despre experiența ta..."></textarea></div>
+    <button class="primary" onclick="saveJournal()">Salvează însemnarea</button>
+  </div>
+  <div class="section-head"><h2>Istoricul jurnalului</h2></div>
+  <div class="card" id="journalEntries"><div class="empty">Jurnalul tău privat este gol.</div></div>
+</section>
+
+<section class="page" id="tracker">
+  <div class="eyebrow">Privire de ansamblu asupra somnului</div><h1>Monitorizarea somnului</h1>
+  <p class="subtitle">O demonstrație a panoului de monitorizare a somnului descris în conceptul DreamLab.</p>
+  <div class="stats">
+    <div class="card stat"><span class="small">Durata somnului</span><strong>7h 45m</strong><span>Date exemplificative</span></div>
+    <div class="card stat"><span class="small">Regularitatea somnului</span><strong>Bună</strong><span>Indicator ilustrativ</span></div>
+    <div class="card stat"><span class="small">Activitatea pernei</span><strong>—</strong><span>Dispozitiv neconectat</span></div>
+  </div>
+  <div class="card" style="margin-top:17px"><h3>Privire de ansamblu săptămânală</h3><div style="display:flex;align-items:end;justify-content:space-around;height:150px;padding-top:15px">
+    <div style="height:55%;width:9%;background:#8673b5;border-radius:8px 8px 0 0"></div><div style="height:72%;width:9%;background:#a18ccf;border-radius:8px 8px 0 0"></div><div style="height:65%;width:9%;background:#8673b5;border-radius:8px 8px 0 0"></div><div style="height:88%;width:9%;background:#c9b8f5;border-radius:8px 8px 0 0"></div><div style="height:75%;width:9%;background:#a18ccf;border-radius:8px 8px 0 0"></div><div style="height:92%;width:9%;background:#c9b8f5;border-radius:8px 8px 0 0"></div><div style="height:70%;width:9%;background:#8673b5;border-radius:8px 8px 0 0"></div>
+  </div><div class="row small" style="margin-top:12px"><span>Lun</span><span>Mar</span><span>Mie</span><span>Joi</span><span>Vin</span><span>Sâm</span><span>Dum</span></div><p class="small" style="margin-top:18px">Interfață ilustrativă. Măsurătorile reale ale somnului necesită conectarea unui dispozitiv compatibil.</p></div>
+</section>
+
+<section class="page" id="device">
+  <div class="eyebrow">Partenerul tău inteligent pentru somn</div><h1>DreamLab Smart Pillow</h1>
+  <p class="subtitle">Gestionează-ți dispozitivul și alege cum vrei să experimentezi universul viselor tale.</p>
+  <div class="device" style="margin-top:24px;text-align:center">
+    <div class="device-orb"></div>
+    <h2 style="margin-bottom:7px">DreamLab Smart Pillow</h2>
+    <p class="small">Perlată · Lavandă · Design ergonomic</p>
+    <span class="pill" id="deviceStatus">DEMO · NECONECTATĂ</span>
+    <div class="row" style="margin-top:22px"><span class="small">Starea conexiunii</span><strong id="connectionText" style="font-size:12px">Neconectată</strong></div>
+    <div class="row" style="margin-top:14px"><span class="small">Baterie</span><strong style="font-size:12px">—</strong></div>
+    <button class="secondary" style="margin-top:20px" onclick="toggleConnection()">Conectează dispozitivul demo</button>
+  </div>
+  <div class="section-head"><h2>Alege modul de funcționare</h2></div>
+  <div class="mode-grid">
+    <button class="mode selected" onclick="setMode(this,'Standard Mode')">◯<br><br>Standard<br><span class="small">Pernă obișnuită</span></button>
+    <button class="mode" onclick="setMode(this,'Dream Mode')">✧<br><br>Dream<br><span class="small">Experiență onirică</span></button>
+    <button class="mode" onclick="setMode(this,'Ambient Mode')">☾<br><br>Ambient<br><span class="small">Sunet și atmosferă</span></button>
+  </div>
+  <div class="card" style="margin-top:17px">
+    <h3>Setările experienței</h3>
+    <div class="field"><label>Volum DreamSound</label><input type="range" min="0" max="100" value="40" style="width:100%"></div>
+    <div class="field"><label>Intensitate SoftPulse</label><input type="range" min="0" max="100" value="25" style="width:100%"></div>
+    <button class="ghost" onclick="notify('Setările demo au fost actualizate.')">Salvează setările</button>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <div class="eyebrow">Contul tău</div><h1>Profil și setări</h1>
+  <div class="card" style="margin-top:24px">
+    <div class="row"><div class="row"><div class="avatar" style="width:55px;height:55px">A</div><div><h3 style="margin-bottom:5px">Alexandra</h3><p class="small">Membru DreamLab</p></div></div><span class="pill">PLAN GRATUIT</span></div>
+    <div class="field"><label>Numele afișat</label><input value="Alexandra" id="profileName"></div>
+    <div class="field"><label>E-mail</label><input value="alexandra@example.com" type="email"></div>
+    <button class="primary" onclick="notify('Setările profilului au fost salvate în această demonstrație.')">Salvează profilul</button>
+  </div>
+  <div class="section-head"><h2>Planuri de abonament</h2></div>
+  <div class="grid">
+    <div class="card"><span class="pill">PLANUL ACTUAL</span><h3 style="margin-top:13px">Free</h3><p class="small">Funcții de bază, colecții limitate și generări Dream AI.</p></div>
+    <div class="card"><span class="pill">PLUS</span><h3 style="margin-top:13px">Plus</h3><p class="small">Mai multe generări AI, personalizare extinsă și colecții suplimentare.</p></div>
+    <div class="card"><span class="pill">PREMIUM</span><h3 style="margin-top:13px">Premium</h3><p class="small">Acces extins la experiența DreamLab și Marketplace.</p></div>
+  </div>
+  <div class="card" style="margin-top:17px">
+    <h3>Preferințe și confidențialitate</h3>
+    <div class="list-item row"><span class="small">Notificări</span><input type="checkbox" checked></div>
+    <div class="list-item row"><span class="small">Jurnal privat al viselor</span><input type="checkbox" checked></div>
+    <div class="list-item row"><span class="small">Recomandări personalizate</span><input type="checkbox" checked></div>
+  </div>
+</section>
+</main>
+</div>
+
+<nav class="bottom-nav">
+  <button class="active" data-page="home"><span>⌂</span>Acasă</button>
+  <button data-page="explore"><span>✧</span>Explorează</button>
+  <button data-page="create"><span>✚</span>Creează</button>
+  <button data-page="mydreams"><span>◈</span>Visele mele</button>
+  <button data-page="profile"><span>◎</span>Profil</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+let dreams=JSON.parse(localStorage.getItem('dreamlab_dreams')||'[]');
+let journals=JSON.parse(localStorage.getItem('dreamlab_journal')||'[]');
+let currentDream=null;
+let connected=false;
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page) page.classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='mydreams'||id==='home') renderDreams();
+ if(id==='journal') renderJournals();
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+
+function notify(message){
+ const t=document.getElementById('toast');
+ t.textContent=message;t.style.display='block';
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.style.display='none',2600);
+}
+function chooseChip(button){
+ document.querySelectorAll('#moodChips .chip').forEach(c=>c.classList.remove('selected'));
+ button.classList.add('selected');
+}
+function generateDream(){
+ const title=document.getElementById('dreamTitle').value.trim()||'Universul visului meu';
+ const prompt=document.getElementById('dreamPrompt').value.trim();
+ const setting=document.getElementById('dreamSetting').value;
+ const atmosphere=document.getElementById('dreamAtmosphere').selectedOptions[0].textContent;
+ const duration=document.getElementById('dreamDuration').value;
+ const mode=document.getElementById('dreamMode').value;
+ currentDream={title,prompt,setting,atmosphere,duration,mode,date:new Date().toLocaleDateString('ro-RO')};
+ document.getElementById('previewTitle').textContent=title;
+ document.getElementById('previewText').textContent=(prompt?prompt+' ':'Experiența ta începe în '+setting+'. ')+
+ 'Atmosfera este '+atmosphere.toLowerCase()+'. Experiența aleasă durează '+duration+
+ ' și este configurată pentru modul '+mode+'. Aceasta este o previzualizare demonstrativă a scenariului.';
+ document.getElementById('dreamPreview').style.display='block';
+ document.getElementById('dreamPreview').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function saveDream(){
+ if(!currentDream){notify('Creează mai întâi o previzualizare a visului.');return;}
+ dreams.unshift({...currentDream,id:Date.now()});
+ localStorage.setItem('dreamlab_dreams',JSON.stringify(dreams));
+ renderDreams();notify('Visul tău a fost salvat.');
+}
+function renderDreams(){
+ document.getElementById('dreamCount').textContent=dreams.length;
+ const html=dreams.length?dreams.map(d=>`<div class="dream-card"><div class="dream-thumb">☾</div><div style="flex:1"><h3>${escapeHTML(d.title)}</h3><p>${escapeHTML(d.setting)} · ${escapeHTML(d.atmosphere)} · ${escapeHTML(d.date)}</p></div><button class="ghost" onclick="remakeDream(${d.id})">Refă visul</button></div>`).join(''):'<div class="empty">Colecția ta de vise își așteaptă prima poveste.</div>';
+ document.getElementById('dreamLibrary').innerHTML=html;
+ document.getElementById('recentDreams').innerHTML=dreams.length?dreams.slice(0,2).map(d=>`<div class="dream-card"><div class="dream-thumb">✧</div><div><h3>${escapeHTML(d.title)}</h3><p>${escapeHTML(d.setting)} · ${escapeHTML(d.date)}</p></div></div>`).join(''):'<div class="empty">Colecția ta de vise își așteaptă prima poveste.</div>';
+}
+function remakeDream(id){
+ const d=dreams.find(x=>x.id===id);if(!d)return;
+ document.getElementById('dreamTitle').value=d.title;
+ document.getElementById('dreamPrompt').value=d.prompt;
+ document.getElementById('dreamSetting').value=d.setting;
+ const atmosphereOptions=document.getElementById('dreamAtmosphere');
+ const atmosphereMap={'Magical':'Magical','Peaceful':'Peaceful','Romantic':'Romantic','Adventurous':'Adventurous','Nostalgic':'Nostalgic','Mysterious':'Mysterious','Luxury':'Luxury'};
+ const selectedOption=Array.from(atmosphereOptions.options).find(o=>o.textContent===d.atmosphere||o.value===d.atmosphere);
+ if(selectedOption) atmosphereOptions.value=selectedOption.value;
+ showPage('create');notify('Visul a fost încărcat. Îl poți modifica și crea o versiune nouă.');
+}
+function sendToPillow(){
+ if(!currentDream){notify('Creează mai întâi o previzualizare a visului.');return;}
+ showPage('device');notify('Demo: scenariul este pregătit pentru a fi trimis către pernă.');
+}
+function selectUniverse(name){
+ document.getElementById('dreamTitle').value=name;
+ document.getElementById('dreamPrompt').value='Creează o experiență personalizată inspirată de '+name+'. Lasă-mă să explorez atmosfera, personajele și povestea.';
+ showPage('create');notify('Univers selectat. Personalizează-ți experiența.');
+}
+function moodChoice(mood){
+ const moods={
+  'Peaceful':{title:'Vis liniștit',atmosphere:'Peaceful',label:'liniștită'},
+  'Romantic':{title:'Vis romantic',atmosphere:'Romantic',label:'romantică'},
+  'Happy':{title:'Vis plin de bucurie',atmosphere:'Magical',label:'plină de bucurie'},
+  'Adventurous':{title:'Vis aventuros',atmosphere:'Adventurous',label:'aventuroasă'},
+  'Magical':{title:'Vis magic',atmosphere:'Magical',label:'magică'},
+  'Nostalgic':{title:'Vis nostalgic',atmosphere:'Nostalgic',label:'nostalgică'}
+ };
+ const selected=moods[mood]||moods['Magical'];
+ document.getElementById('dreamTitle').value=selected.title;
+ document.getElementById('dreamAtmosphere').value=selected.atmosphere;
+ document.getElementById('dreamPrompt').value='Creează o experiență care surprinde o atmosferă '+selected.label+'.';
+ showPage('create');notify('Starea „'+selected.label+'” a fost selectată.');
+}
+function useExperience(name){selectUniverse(name);}
+function createTogether(){
+ const title=document.getElementById('togetherTitle').value.trim()||'Visul nostru comun';
+ const friend=document.getElementById('friendName').value.trim();
+ const world=document.getElementById('togetherWorld').value;
+ notify(friend?'Invitația demonstrativă a fost pregătită pentru '+friend+'.':'Experiență comună creată: '+title+'.');
+ document.getElementById('dreamTitle').value=title;
+ document.getElementById('dreamPrompt').value='O experiență colaborativă în universul: '+world+'.';
+}
+function saveJournal(){
+ const title=document.getElementById('journalTitle').value.trim();
+ const body=document.getElementById('journalText').value.trim();
+ if(!title||!body){notify('Adaugă un titlu și o însemnare.');return;}
+ journals.unshift({title,body,date:new Date().toLocaleString('ro-RO')});
+ localStorage.setItem('dreamlab_journal',JSON.stringify(journals));
+ document.getElementById('journalTitle').value='';
+ document.getElementById('journalText').value='';
+ renderJournals();notify('Însemnarea a fost salvată în jurnal.');
+}
+function renderJournals(){
+ document.getElementById('journalEntries').innerHTML=journals.length?journals.map(j=>`<div class="list-item"><div class="row"><h3>${escapeHTML(j.title)}</h3><span class="small">${escapeHTML(j.date)}</span></div><p class="subtitle">${escapeHTML(j.body)}</p></div>`).join(''):'<div class="empty">Jurnalul tău privat este gol.</div>';
+}
+function toggleConnection(){
+ connected=!connected;
+ document.getElementById('deviceStatus').textContent=connected?'DEMO · CONECTATĂ':'DEMO · NECONECTATĂ';
+ document.getElementById('connectionText').textContent=connected?'Conexiune demonstrativă activă':'Neconectată';
+ notify(connected?'Dispozitivul demo a fost conectat.':'Conexiunea demonstrativă a fost încheiată.');
+}
+function setMode(button,mode){
+ document.querySelectorAll('.mode').forEach(b=>b.classList.remove('selected'));
+ button.classList.add('selected');
+ notify(mode+' a fost selectat în demonstrație.');
+}
+function escapeHTML(str){
+ return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+renderDreams();renderJournals();
+</script>
+</body>
+</html>
