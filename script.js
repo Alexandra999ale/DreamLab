@@ -232,9 +232,7 @@ function escapeHTML(str){
  return String(str||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-renderDreams();
-renderJournals();
-restoreFavorites();
+
 let libraryFavorites=JSON.parse(localStorage.getItem('dreamlab_favorites')||'[]');
 
 function filterLibrary(type){
@@ -291,4 +289,9 @@ function restoreFavorites(){
    button.classList.add('is-favorite');
    button.textContent='♥';
   }
+ });
 }
+
+renderDreams();
+renderJournals();
+restoreFavorites();
