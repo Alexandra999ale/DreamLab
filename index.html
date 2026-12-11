@@ -90,32 +90,135 @@
 </section>
 
 <section class="page" id="create">
-  <div class="eyebrow">Dream AI Studio</div><h1>Proiectează-ți visul.</h1>
-  <p class="subtitle">Construiește-ți propriul univers. Alege detaliile și creează o experiență care te reprezintă.</p>
-  <div class="card" style="margin-top:25px">
-    <div class="field"><label>Titlul visului</label><input id="dreamTitle" placeholder="ex. O noapte în Paris"></div>
-    <div class="field"><label>Descrie universul visului tău</label><textarea id="dreamPrompt" placeholder="Descrie lumea pe care vrei să o explorezi, oamenii pe care vrei să îi întâlnești și ce se întâmplă acolo..."></textarea></div>
+<div class="eyebrow">DREAMLAB™ CREATIVE EXPERIENCE</div>
+<h1>Dream AI Studio</h1>
+<p class="subtitle">Construiește o lume care există doar în imaginația ta. Personalizează fiecare detaliu al experienței.</p>
+
+<div class="dream-studio-layout">
+  <div class="card">
+    <div class="section-head">
+      <h2>Configurează-ți visul</h2>
+      <span class="pill">CREATIVE STUDIO</span>
+    </div>
+
+    <div class="field">
+      <label for="dreamTitle">Numele experienței</label>
+      <input id="dreamTitle" type="text" placeholder="Ex: O noapte în Paris">
+    </div>
+
+    <div class="field">
+      <label for="dreamPrompt">Descrie visul pe care ți-l imaginezi</label>
+      <textarea id="dreamPrompt" placeholder="Descrie locurile, întâmplările și detaliile pe care ai vrea să le regăsești în experiența ta..."></textarea>
+    </div>
+
     <div class="form-grid">
-      <div class="field"><label>Decorul</label><select id="dreamSetting"><option>Pădure fermecată</option><option>Paris, noaptea</option><option>Univers cosmic</option><option>Paradis oceanic</option><option>Regat medieval</option><option>Oraș modern</option><option>Propria mea lume</option></select></div>
-      <div class="field"><label>Atmosfera</label><select id="dreamAtmosphere"><option value="Magical">Magică</option><option value="Peaceful">Liniștită</option><option value="Romantic">Romantică</option><option value="Adventurous">Aventuroasă</option><option value="Nostalgic">Nostalgică</option><option value="Mysterious">Misterioasă</option><option value="Luxury">Luxoasă</option></select></div>
+      <div class="field">
+        <label for="dreamSetting">Universul visului</label>
+        <select id="dreamSetting">
+          <option value="un castel fermecat">Castel fermecat</option>
+          <option value="Paris">Paris</option>
+          <option value="o insulă tropicală">Insulă tropicală</option>
+          <option value="un oraș futurist">Oraș futurist</option>
+          <option value="o pădure misterioasă">Pădure misterioasă</option>
+          <option value="un univers cosmic">Univers cosmic</option>
+          <option value="o lume subacvatică">Lume subacvatică</option>
+          <option value="un sat de poveste">Sat de poveste</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="dreamAtmosphere">Atmosfera</label>
+        <select id="dreamAtmosphere">
+          <option value="Peaceful">Peaceful</option>
+          <option value="Romantic">Romantic</option>
+          <option value="Magical">Magical</option>
+          <option value="Adventurous">Adventurous</option>
+          <option value="Nostalgic">Nostalgic</option>
+          <option value="Mysterious">Mysterious</option>
+          <option value="Dreamy">Dreamy</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="dreamEmotion">Emoția principală</label>
+        <select id="dreamEmotion">
+          <option value="Liniște și relaxare">Liniște și relaxare</option>
+          <option value="Iubire și romantism">Iubire și romantism</option>
+          <option value="Fericire și entuziasm">Fericire și entuziasm</option>
+          <option value="Libertate și aventură">Libertate și aventură</option>
+          <option value="Mister și curiozitate">Mister și curiozitate</option>
+          <option value="Nostalgie">Nostalgie</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="dreamStyle">Stilul experienței</label>
+        <select id="dreamStyle">
+          <option value="Cinematic">Cinematic</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Romantic">Romantic</option>
+          <option value="Surrealist">Surrealist</option>
+          <option value="Realist">Realist</option>
+          <option value="Fairytale">Fairytale</option>
+        </select>
+      </div>
     </div>
-    <div class="field"><label>Alege-ți experiența</label><div class="chips" id="moodChips">
-      <button class="chip selected" onclick="chooseChip(this)">Magică</button><button class="chip" onclick="chooseChip(this)">Liniștită</button><button class="chip" onclick="chooseChip(this)">Romantică</button><button class="chip" onclick="chooseChip(this)">Fericită</button><button class="chip" onclick="chooseChip(this)">Aventuroasă</button><button class="chip" onclick="chooseChip(this)">Nostalgică</button>
-    </div></div>
-    <div class="form-grid">
-      <div class="field"><label>Durata visului</label><select id="dreamDuration"><option>15 minute</option><option>30 de minute</option><option>45 de minute</option><option>60 de minute</option></select></div>
-      <div class="field"><label>Modul experienței</label><select id="dreamMode"><option>Dream Mode</option><option>Ambient Mode</option><option>Standard Mode</option></select></div>
+
+    <div class="field">
+      <label for="dreamCharacters">Personaje sau elemente speciale</label>
+      <input id="dreamCharacters" type="text" placeholder="Ex: o persoană dragă, fluturi, stele, animale...">
     </div>
-    <button class="primary" onclick="generateDream()">Creează previzualizarea visului ✧</button>
+
+    <div class="field">
+      <label for="dreamDuration">Durata experienței</label>
+      <select id="dreamDuration">
+        <option value="10 minute">10 minute</option>
+        <option value="20 minute">20 minute</option>
+        <option value="30 minute">30 minute</option>
+        <option value="45 minute">45 minute</option>
+        <option value="60 minute">60 minute</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="dreamMode">Modul de experiență</label>
+      <select id="dreamMode">
+        <option value="Relax">Relax</option>
+        <option value="Deep Sleep">Deep Sleep</option>
+        <option value="Lucid Dream">Lucid Dream</option>
+      </select>
+    </div>
+
+    <div class="row" style="flex-wrap:wrap">
+      <button class="primary" onclick="generateDream()">✧ Creează experiența</button>
+      <button class="secondary" onclick="saveDream()">Salvează visul</button>
+    </div>
   </div>
-  <div class="preview-box" id="dreamPreview" style="display:none">
-    <div class="eyebrow">Previzualizarea experienței tale</div><h2 id="previewTitle"></h2>
-    <p class="subtitle" id="previewText"></p>
-    <div class="row" style="flex-wrap:wrap;margin-top:20px">
-      <button class="secondary" onclick="saveDream()">♡ Salvează în Visele mele</button>
-      <button class="primary" onclick="sendToPillow()">Trimite către pernă ↗</button>
+
+  <div class="dream-studio-side">
+    <div class="preview-box">
+      <div class="eyebrow">YOUR CREATIVE SPACE</div>
+      <div class="studio-orb">☾</div>
+      <h2>Universul tău începe aici</h2>
+      <p class="subtitle">Fiecare alegere contribuie la conturarea unei experiențe personalizate.</p>
+      <div class="studio-feature">✧ Atmosferă personalizată</div>
+      <div class="studio-feature">✧ Emoții și personaje</div>
+      <div class="studio-feature">✧ Experiență configurabilă</div>
+      <p class="small">Previzualizarea este demonstrativă. Generarea AI propriu-zisă nu este încă integrată.</p>
     </div>
   </div>
+</div>
+
+<div id="dreamPreview" class="preview-box" style="display:none">
+  <div class="eyebrow">YOUR DREAM IS READY</div>
+  <h2 id="previewTitle">Experiența ta</h2>
+  <p id="previewText" class="subtitle"></p>
+  <div id="previewDetails" class="preview-details"></div>
+  <div class="row" style="margin-top:20px;flex-wrap:wrap">
+    <button class="primary" onclick="saveDream()">♡ Salvează în Visele mele</button>
+    <button class="secondary" onclick="sendToPillow()">Pregătește pentru pernă</button>
+  </div>
+</div>
 </section>
 
 <section class="page" id="books">
