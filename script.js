@@ -29,24 +29,61 @@ function chooseChip(button){
  button.classList.add('selected');
 }
 
+
 function generateDream(){
  const title=document.getElementById('dreamTitle').value.trim()||'Universul visului meu';
  const prompt=document.getElementById('dreamPrompt').value.trim();
  const setting=document.getElementById('dreamSetting').value;
- const atmosphere=document.getElementById('dreamAtmosphere').selectedOptions[0].textContent;
+ const atmosphere=document.getElementById('dreamAtmosphere').value;
+ const emotion=document.getElementById('dreamEmotion').value;
+ const style=document.getElementById('dreamStyle').value;
+ const characters=document.getElementById('dreamCharacters').value.trim();
  const duration=document.getElementById('dreamDuration').value;
  const mode=document.getElementById('dreamMode').value;
 
- currentDream={title,prompt,setting,atmosphere,duration,mode,date:new Date().toLocaleDateString('ro-RO')};
+ currentDream={
+  title,prompt,setting,atmosphere,emotion,style,
+  characters,duration,mode,
+  date:new Date().toLocaleDateString('ro-RO')
+ };
 
  document.getElementById('previewTitle').textContent=title;
- document.getElementById('previewText').textContent=(prompt?prompt+' ':'Experiența ta începe în '+setting+'. ')+
- 'Atmosfera este '+atmosphere.toLowerCase()+'. Experiența aleasă durează '+duration+
- ' și este configurată pentru modul '+mode+'. Aceasta este o previzualizare demonstrativă a scenariului.';
+
+ document.getElementById('previewText').textContent=
+  (prompt?prompt+' ':'')+
+  'Experiența se desfășoară în '+setting+
+  ', într-o atmosferă '+atmosphere+
+  '. Emoția principală este '+emotion.toLowerCase()+
+  '. Stilul ales este '+style+
+  (characters?'. Personaje și elemente speciale: '+characters:'')+
+  '. Durată: '+duration+
+  '. Mod: '+mode+
+  '. Aceasta este o previzualizare demonstrativă a scenariului.';
+
+ const details=[
+  ['Univers',setting],
+  ['Atmosferă',atmosphere],
+  ['Emoție',emotion],
+  ['Stil',style],
+  ['Durată',duration],
+  ['Mod',mode]
+ ];
+
+ document.getElementById('previewDetails').innerHTML=
+  details.map(([label,value])=>
+   `<div class="preview-detail">
+    <span>${escapeHTML(label)}</span>
+    <strong>${escapeHTML(value)}</strong>
+   </div>`
+  ).join('');
 
  document.getElementById('dreamPreview').style.display='block';
- document.getElementById('dreamPreview').scrollIntoView({behavior:'smooth',block:'center'});
+ document.getElementById('dreamPreview').scrollIntoView({
+  behavior:'smooth',
+  block:'center'
+ });
 }
+
 
 function saveDream(){
  if(!currentDream){
