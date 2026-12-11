@@ -221,17 +221,128 @@
 </div>
 </section>
 
+
 <section class="page" id="books">
-  <div class="eyebrow">Universuri literare de vis</div><h1>Cărți</h1>
-  <p class="subtitle">Cum ar fi dacă ai putea păși în paginile poveștii tale preferate?</p>
-  <div class="grid" style="margin-top:25px">
-    <div class="card category-card" onclick="selectUniverse('Mândrie și prejudecată')"><div class="symbol">🌹</div><h3>Mândrie și prejudecată</h3><p>Peisaje romantice englezești și săli de bal elegante.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Un mister gotic')"><div class="symbol">🕯️</div><h3>Mistere gotice</h3><p>Conace vechi și secrete misterioase.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Regat fantastic')"><div class="symbol">🏰</div><h3>Regate fantastice</h3><p>Tărâmuri magice și aventuri extraordinare.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Un roman romantic')"><div class="symbol">📜</div><h3>Povești romantice</h3><p>Descoperă propria ta versiune a unei povești de iubire.</p></div>
+  <div class="eyebrow">DREAMLAB™ LIBRARY</div>
+  <h1>Biblioteca de povești</h1>
+  <p class="subtitle">Descoperă povești care îți pot inspira următorul vis.</p>
+
+  <div class="library-hero">
+    <div>
+      <span class="pill">YOUR NEXT DREAM STARTS HERE</span>
+      <h2>Intră în lumea poveștilor.</h2>
+      <p>Explorează universuri literare și transformă inspirația în experiențe personalizate.</p>
+    </div>
+    <div class="library-hero-symbol">✧</div>
   </div>
-  <button class="primary" style="margin-top:20px" onclick="showPage('create')">Personalizează un vis literar ↗</button>
+
+  <div class="library-toolbar">
+    <input id="bookSearch" type="search" placeholder="Caută o carte, un autor sau un gen..." oninput="filterLibrary('books')">
+    <select id="bookGenre" onchange="filterLibrary('books')">
+      <option value="all">Toate genurile</option>
+      <option value="fantasy">Fantasy</option>
+      <option value="romance">Romance</option>
+      <option value="mystery">Mystery</option>
+      <option value="classic">Clasice</option>
+    </select>
+  </div>
+
+  <div class="section-head">
+    <h2>Colecția DreamLab</h2>
+    <span class="small" id="bookCount">6 povești</span>
+  </div>
+
+  <div class="library-grid" id="bookGrid">
+
+    <article class="library-card" data-genre="classic" data-search="mandrie si prejudecata jane austen romance clasic">
+      <div class="library-cover cover-rose"><span>01</span><strong>Mândrie și prejudecată</strong><small>JANE AUSTEN</small></div>
+      <div class="library-info">
+        <span class="pill">CLASIC</span>
+        <h3>Mândrie și prejudecată</h3>
+        <p>Jane Austen · Romance</p>
+        <p class="subtitle">O poveste despre iubire, orgoliu și alegeri care schimbă destine.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('Mândrie și prejudecată')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','Mândrie și prejudecată')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="library-card" data-genre="classic" data-search="crima si pedeapsa dostoevsky dostoevski clasic psihologic">
+      <div class="library-cover cover-night"><span>02</span><strong>Crimă și pedeapsă</strong><small>F. DOSTOEVSKI</small></div>
+      <div class="library-info">
+        <span class="pill">CLASIC</span>
+        <h3>Crimă și pedeapsă</h3>
+        <p>F. M. Dostoievski · Psihologic</p>
+        <p class="subtitle">O explorare profundă a conștiinței, vinovăției și naturii umane.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('Crimă și pedeapsă')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','Crimă și pedeapsă')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="library-card" data-genre="fantasy" data-search="alice in tara minunilor lewis carroll fantasy">
+      <div class="library-cover cover-lilac"><span>03</span><strong>Alice în Țara Minunilor</strong><small>LEWIS CARROLL</small></div>
+      <div class="library-info">
+        <span class="pill">FANTASY</span>
+        <h3>Alice în Țara Minunilor</h3>
+        <p>Lewis Carroll · Fantasy</p>
+        <p class="subtitle">O lume suprarealistă în care imposibilul devine posibil.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('Alice în Țara Minunilor')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','Alice în Țara Minunilor')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="library-card" data-genre="romance" data-search="la rascruce de vanturi emily bronte romance">
+      <div class="library-cover cover-plum"><span>04</span><strong>La răscruce de vânturi</strong><small>EMILY BRONTË</small></div>
+      <div class="library-info">
+        <span class="pill">ROMANCE</span>
+        <h3>La răscruce de vânturi</h3>
+        <p>Emily Brontë · Romance</p>
+        <p class="subtitle">O poveste intensă despre pasiune, dor și legături imposibil de uitat.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('La răscruce de vânturi')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','La răscruce de vânturi')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="library-card" data-genre="mystery" data-search="portretul lui dorian gray oscar wilde mister">
+      <div class="library-cover cover-gold"><span>05</span><strong>Portretul lui Dorian Gray</strong><small>OSCAR WILDE</small></div>
+      <div class="library-info">
+        <span class="pill">MYSTERY</span>
+        <h3>Portretul lui Dorian Gray</h3>
+        <p>Oscar Wilde · Gothic</p>
+        <p class="subtitle">Un univers gotic despre frumusețe, identitate și secrete.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('Portretul lui Dorian Gray')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','Portretul lui Dorian Gray')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="library-card" data-genre="fantasy" data-search="micul print antoine de saint exupery fantasy">
+      <div class="library-cover cover-blue"><span>06</span><strong>Micul Prinț</strong><small>ANTOINE DE SAINT-EXUPÉRY</small></div>
+      <div class="library-info">
+        <span class="pill">FANTASY</span>
+        <h3>Micul Prinț</h3>
+        <p>Antoine de Saint-Exupéry · Fantasy</p>
+        <p class="subtitle">O călătorie poetică printre stele, prietenie și sensul vieții.</p>
+        <div class="library-actions">
+          <button class="primary" onclick="selectUniverse('Micul Prinț')">Inspiră un vis</button>
+          <button class="favorite-btn" onclick="toggleFavorite(this,'book','Micul Prinț')" aria-label="Adaugă la favorite">♡</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty" id="bookEmpty" style="display:none">Nu am găsit povești pentru această căutare.</div>
 </section>
+
 
 <section class="page" id="movies">
   <div class="eyebrow">Universuri cinematografice de vis</div><h1>Filme</h1>
