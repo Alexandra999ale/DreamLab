@@ -111,21 +111,31 @@ function renderDreams(){
  :'<div class="empty">Colecția ta de vise își așteaptă prima poveste.</div>';
 }
 
+
 function remakeDream(id){
  const d=dreams.find(x=>x.id===id);
  if(!d)return;
 
  document.getElementById('dreamTitle').value=d.title;
- document.getElementById('dreamPrompt').value=d.prompt;
+ document.getElementById('dreamPrompt').value=d.prompt||'';
  document.getElementById('dreamSetting').value=d.setting;
 
  const atmosphereOptions=document.getElementById('dreamAtmosphere');
- const selectedOption=Array.from(atmosphereOptions.options).find(o=>o.textContent===d.atmosphere||o.value===d.atmosphere);
+ const selectedOption=Array.from(atmosphereOptions.options).find(
+  o=>o.textContent===d.atmosphere||o.value===d.atmosphere
+ );
  if(selectedOption) atmosphereOptions.value=selectedOption.value;
+
+ document.getElementById('dreamEmotion').value=d.emotion||'Liniște și relaxare';
+ document.getElementById('dreamStyle').value=d.style||'Cinematic';
+ document.getElementById('dreamCharacters').value=d.characters||'';
+ document.getElementById('dreamDuration').value=d.duration||'20 minute';
+ document.getElementById('dreamMode').value=d.mode||'Relax';
 
  showPage('create');
  notify('Visul a fost încărcat. Îl poți modifica și crea o versiune nouă.');
 }
+
 
 function sendToPillow(){
  if(!currentDream){
