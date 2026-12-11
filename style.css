@@ -376,3 +376,26 @@ h1{font-size:30px}
   .library-hero{padding:20px}
   .library-hero-symbol{font-size:55px}
 }
+.library-search-wrap{
+  display:flex;
+  gap:10px;
+  min-width:0;
+}
+.library-search-wrap input{
+  flex:1;
+  min-width:0;
+}
+.library-search-wrap button{
+  flex-shrink:0;
+}
+.library-card[hidden]{
+  display:none !important;
+}
+@media(max-width:650px){
+  .library-search-wrap{
+    flex-wrap:wrap;
+  }
+  .library-search-wrap button{
+    width:100%;
+  }
+}
