@@ -234,3 +234,61 @@ function escapeHTML(str){
 
 renderDreams();
 renderJournals();
+
+let libraryFavorites=JSON.parse(localStorage.getItem('dreamlab_favorites')||'[]');
+
+function filterLibrary(type){
+ const search=document.getElementById(type==='books'?'bookSearch':'movieSearch').value.toLowerCase().trim();
+ const genre=document.getElementById(type==='books'?'bookGenre':'movieGenre').value;
+ const cards=document.querySelectorAll(type==='books'?'#bookGrid .library-card':'#movieGrid .library-card');
+ let visible=0;
+
+ cards.forEach(card=>{
+  const matchesSearch=card.dataset.search.toLowerCase().includes(search);
+  const matchesGenre=genre==='all'||card.dataset.genre===genre;
+  const show=matchesSearch&&matchesGenre;
+
+  card.style.display=show?'':'none';
+  if(show) visible++;
+ });
+
+ const count=document.getElementById(type==='books'?'bookCount':'movieCount');
+ const empty=document.getElementById(type==='books'?'bookEmpty':'movieEmpty');
+
+ if(count) count.textContent=visible+(type==='books'?' povești':' filme');
+ if(empty) empty.style.display=visible?'none':'block';
+}
+
+function toggleFavorite(button,type,title){
+ const key=type+':'+title;
+ const index=libraryFavorites.indexOf(key);
+
+ if(index>=0){
+  libraryFavorites.splice(index,1);
+  button.classList.remove('is-favorite');
+  button.textContent='♡';
+  notify('Titlul a fost eliminat din favorite.');
+ }else{
+  libraryFavorites.push(key);
+  button.classList.add('is-favorite');
+  button.textContent='♥';
+  notify('Titlul a fost adăugat la favorite.');
+ }
+
+ localStorage.setItem('dreamlab_favorites',JSON.stringify(libraryFavorites));
+}
+
+function restoreFavorites(){
+ document.querySelectorAll('.favorite-btn').forEach(button=>{
+  const match=button.getAttribute('onclick').match(/'([^']+)'\)$/);
+  if(!match)return;
+
+  const key=match[1];
+  const type=button.getAttribute('onclick').includes("'book',")?'book':'movie';
+  const fullKey=type+':'+key;
+
+  if(libraryFavorites.includes(fullKey)){
+   button.classList.add('is-favorite');
+   button.textContent='♥';
+  }
+}
