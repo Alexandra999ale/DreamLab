@@ -234,7 +234,7 @@ function escapeHTML(str){
 
 renderDreams();
 renderJournals();
-
+restoreFavorites();
 let libraryFavorites=JSON.parse(localStorage.getItem('dreamlab_favorites')||'[]');
 
 function filterLibrary(type){
