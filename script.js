@@ -1,3 +1,4 @@
+
 /* DreamLab™ — aplicația demonstrativă
    Navigare, biblioteci, căutare, filtre și date salvate local.
    Funcțiile AI, dispozitivul și colaborarea online sunt simulări. */
@@ -101,6 +102,10 @@ function showPage(id) {
 
   if (id === 'mydreams' || id === 'home') renderDreams();
   if (id === 'journal') renderJournals();
+
+  // PAGINA FAVORITE
+  if (id === 'favorites') renderFavorites();
+
   if (id === 'books') {
     renderBooks();
     restoreFavorites();
@@ -134,6 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
   ensureMovieControls();
   renderMovies();
   restoreFavorites();
+
+  // Actualizează numărul de favorite la încărcarea site-ului
+  updateFavoritesBadge();
 });
 
 /* DREAM AI STUDIO */
@@ -217,6 +225,7 @@ function renderDreams() {
       : '<div class="empty">Colecția ta de vise își așteaptă prima poveste.</div>';
   }
 }
+
 function deleteDream(id) {
   if (!confirm('Sigur vrei să ștergi acest vis?')) return;
   dreams = dreams.filter(d => Number(d.id) !== Number(id));
@@ -459,23 +468,27 @@ function filterLibrary(type) {
   if (empty) empty.style.display = visible ? 'none' : 'block';
 }
 
+/* FAVORITE — MODIFICAT PENTRU PAGINA NOUĂ */
 function toggleFavorite(button, type, title) {
   const key = type + ':' + title;
   const index = libraryFavorites.indexOf(key);
+
   if (index >= 0) {
     libraryFavorites.splice(index, 1);
-    button.classList.remove('is-favorite');
-    button.textContent = '♡';
-    button.setAttribute('aria-pressed', 'false');
     notify('Titlul a fost eliminat din favorite.');
   } else {
     libraryFavorites.push(key);
-    button.classList.add('is-favorite');
-    button.textContent = '♥';
-    button.setAttribute('aria-pressed', 'true');
     notify('Titlul a fost adăugat la favorite.');
   }
-  persist(STORAGE.favorites, libraryFavorites);
+
+  if (persist(STORAGE.favorites, libraryFavorites)) {
+    restoreFavorites();
+    updateFavoritesBadge();
+
+    if (document.getElementById('favorites')?.classList.contains('active')) {
+      renderFavorites();
+    }
+  }
 }
 
 function restoreFavorites() {
@@ -486,6 +499,68 @@ function restoreFavorites() {
     button.textContent = favorite ? '♥' : '♡';
     button.setAttribute('aria-pressed', String(favorite));
   });
+}
+
+/* PAGINA FAVORITE */
+function updateFavoritesBadge() {
+  const badge = document.getElementById('favoritesBadge');
+  if (!badge) return;
+
+  const count = libraryFavorites.length;
+  badge.textContent = count > 99 ? '99+' : count;
+  badge.style.display = count ? 'flex' : 'none';
+}
+
+function renderFavorites() {
+  const favoriteBooks = libraryFavorites
+    .filter(key => key.startsWith('book:'))
+    .map(key => books.find(book => book.title === key.slice(5)))
+    .filter(Boolean);
+
+  const favoriteMovies = libraryFavorites
+    .filter(key => key.startsWith('movie:'))
+    .map(key => movies.find(movie => movie.title === key.slice(6)))
+    .filter(Boolean);
+
+  const bookGrid = document.getElementById('favoriteBooksGrid');
+  const movieGrid = document.getElementById('favoriteMoviesGrid');
+
+  const bookCount = document.getElementById('favoriteBookCount');
+  const movieCount = document.getElementById('favoriteMovieCount');
+
+  const bookEmpty = document.getElementById('favoriteBooksEmpty');
+  const movieEmpty = document.getElementById('favoriteMoviesEmpty');
+
+  if (bookGrid) {
+    bookGrid.innerHTML = favoriteBooks
+      .map(book => libraryCard(book, 'book'))
+      .join('');
+  }
+
+  if (movieGrid) {
+    movieGrid.innerHTML = favoriteMovies
+      .map(movie => libraryCard(movie, 'movie'))
+      .join('');
+  }
+
+  if (bookCount) {
+    bookCount.textContent = favoriteBooks.length + ' cărți';
+  }
+
+  if (movieCount) {
+    movieCount.textContent = favoriteMovies.length + ' filme';
+  }
+
+  if (bookEmpty) {
+    bookEmpty.style.display = favoriteBooks.length ? 'none' : 'block';
+  }
+
+  if (movieEmpty) {
+    movieEmpty.style.display = favoriteMovies.length ? 'none' : 'block';
+  }
+
+  restoreFavorites();
+  updateFavoritesBadge();
 }
 
 function showLibraryDetails(type, title) {
