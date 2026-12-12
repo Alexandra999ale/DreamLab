@@ -148,35 +148,7 @@ function showPage(id) {
     renderBooks();
     restoreFavorites();
   }
-  if (id === 'movies') {
-    ensureMovieControls();
-    renderMovies();
-    restoreFavorites();
-  }
-}
 
-  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-  target.classList.add('active');
-
-  document.querySelectorAll('[data-page]').forEach(button => {
-    const active = button.dataset.page === id;
-    button.classList.toggle('active', active);
-    if (active) button.setAttribute('aria-current', 'page');
-    else button.removeAttribute('aria-current');
-  });
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  if (id === 'mydreams' || id === 'home') renderDreams();
-  if (id === 'journal') renderJournals();
-
-  // PAGINA FAVORITE
-  if (id === 'favorites') renderFavorites();
-
-  if (id === 'books') {
-    renderBooks();
-    restoreFavorites();
-  }
   if (id === 'movies') {
     ensureMovieControls();
     renderMovies();
@@ -247,6 +219,7 @@ function generateDream() {
     ['Univers', setting], ['Atmosferă', atmosphere], ['Emoție', emotion],
     ['Stil', style], ['Durată', duration], ['Mod', mode]
   ];
+
   const detailsNode = get('previewDetails');
   if (detailsNode) {
     detailsNode.innerHTML = details.map(([label, value]) =>
@@ -259,6 +232,7 @@ function generateDream() {
     preview.style.display = 'block';
     preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
+
   notify('Previzualizarea experienței este pregătită.');
 }
 
@@ -267,7 +241,9 @@ function saveDream() {
     notify('Creează mai întâi o previzualizare a visului.');
     return;
   }
+
   dreams.unshift({ ...currentDream, id: Date.now() });
+
   if (persist(STORAGE.dreams, dreams)) {
     renderDreams();
     notify('Visul tău a fost salvat.');
@@ -314,10 +290,12 @@ function remakeDream(id) {
     dreamDuration: dream.duration || '20 minute',
     dreamMode: dream.mode || 'Relax'
   };
+
   Object.entries(fields).forEach(([id, value]) => {
     const element = document.getElementById(id);
     if (element) element.value = value;
   });
+
   currentDream = { ...dream };
   showPage('create');
   notify('Visul a fost încărcat. Îl poți modifica.');
@@ -328,6 +306,7 @@ function sendToPillow() {
     notify('Creează mai întâi o previzualizare a visului.');
     return;
   }
+
   showPage('device');
   notify('Demo: scenariul este pregătit pentru pernă.');
 }
@@ -335,8 +314,10 @@ function sendToPillow() {
 function selectUniverse(name) {
   const title = document.getElementById('dreamTitle');
   const prompt = document.getElementById('dreamPrompt');
+
   if (title) title.value = name;
   if (prompt) prompt.value = 'Creează o experiență personalizată inspirată de ' + name + '. Lasă-mă să explorez atmosfera, personajele și povestea.';
+
   showPage('create');
   notify('Univers selectat. Personalizează-ți experiența.');
 }
@@ -350,10 +331,12 @@ function moodChoice(mood) {
     Magical: { title:'Vis magic', atmosphere:'Magical', label:'magică' },
     Nostalgic: { title:'Vis nostalgic', atmosphere:'Nostalgic', label:'nostalgică' }
   };
+
   const selected = moods[mood] || moods.Magical;
   document.getElementById('dreamTitle').value = selected.title;
   document.getElementById('dreamAtmosphere').value = selected.atmosphere;
   document.getElementById('dreamPrompt').value = 'Creează o experiență care surprinde o atmosferă ' + selected.label + '.';
+
   showPage('create');
   notify('Starea „' + selected.label + '” a fost selectată.');
 }
@@ -367,8 +350,10 @@ function createTogether() {
   const title = document.getElementById('togetherTitle')?.value.trim() || 'Visul nostru comun';
   const friend = document.getElementById('friendName')?.value.trim() || '';
   const world = document.getElementById('togetherWorld')?.value || 'Aventură fantastică';
+
   document.getElementById('dreamTitle').value = title;
   document.getElementById('dreamPrompt').value = 'O experiență colaborativă în universul: ' + world + '.';
+
   showPage('create');
   notify(friend ? 'Invitație demonstrativă pregătită pentru ' + friend + '.' : 'Scenariul comun a fost pregătit.');
 }
@@ -377,11 +362,14 @@ function createTogether() {
 function saveJournal() {
   const title = document.getElementById('journalTitle')?.value.trim() || '';
   const body = document.getElementById('journalText')?.value.trim() || '';
+
   if (!title || !body) {
     notify('Adaugă un titlu și o însemnare.');
     return;
   }
+
   journals.unshift({ id: Date.now(), title, body, date: new Date().toLocaleString('ro-RO') });
+
   if (persist(STORAGE.journal, journals)) {
     document.getElementById('journalTitle').value = '';
     document.getElementById('journalText').value = '';
@@ -393,6 +381,7 @@ function saveJournal() {
 function renderJournals() {
   const container = document.getElementById('journalEntries');
   if (!container) return;
+
   container.innerHTML = journals.length
     ? journals.map(j => `<div class="list-item"><div class="row"><h3>${escapeHTML(j.title)}</h3><span class="small">${escapeHTML(j.date)}</span></div><p class="subtitle">${escapeHTML(j.body)}</p><button class="ghost" onclick="deleteJournal(${Number(j.id)})">Șterge</button></div>`).join('')
     : '<div class="empty">Jurnalul tău privat este gol.</div>';
@@ -400,6 +389,7 @@ function renderJournals() {
 
 function deleteJournal(id) {
   if (!confirm('Sigur vrei să ștergi această însemnare?')) return;
+
   journals = journals.filter(item => Number(item.id) !== Number(id));
   persist(STORAGE.journal, journals);
   renderJournals();
@@ -449,6 +439,7 @@ function ensureMovieControls() {
       <option value="mystery">Mister</option>
       <option value="comedy">Comedie</option>
     </select>`;
+
   const heading = section.querySelector('.subtitle');
   if (heading) heading.insertAdjacentElement('afterend', toolbar);
   else section.insertBefore(toolbar, section.children[2]);
@@ -456,11 +447,13 @@ function ensureMovieControls() {
   const grid = document.createElement('div');
   grid.className = 'library-grid';
   grid.id = 'movieGrid';
+
   const empty = document.createElement('div');
   empty.className = 'empty';
   empty.id = 'movieEmpty';
   empty.style.display = 'none';
   empty.textContent = 'Nu am găsit filme pentru această căutare.';
+
   toolbar.insertAdjacentElement('afterend', grid);
   grid.insertAdjacentElement('afterend', empty);
 
@@ -474,6 +467,7 @@ function ensureMovieControls() {
 function renderBooks() {
   const grid = document.getElementById('bookGrid');
   if (!grid) return;
+
   grid.innerHTML = books.map(book => libraryCard(book, 'book')).join('');
   filterLibrary('books');
   restoreFavorites();
@@ -482,6 +476,7 @@ function renderBooks() {
 function renderMovies() {
   const grid = document.getElementById('movieGrid');
   if (!grid) return;
+
   grid.innerHTML = movies.map(movie => libraryCard(movie, 'movie')).join('');
   filterLibrary('movies');
   restoreFavorites();
@@ -491,6 +486,7 @@ function libraryCard(item, type) {
   const safeTitle = escapeHTML(item.title);
   const key = encodeURIComponent(item.title);
   const label = type === 'book' ? 'Inspiră un vis' : 'Inspiră o experiență';
+
   return `<article class="library-card" data-genre="${escapeHTML(item.genre)}" data-search="${escapeHTML((item.search + ' ' + item.title + ' ' + (item.author || '') + ' ' + item.label).toLowerCase())}">
     <div class="library-cover ${item.cover || 'cover-lilac'}"><span>${type === 'book' ? 'DREAMLAB LIBRARY' : 'DREAMLAB CINEMA'}</span><strong>${safeTitle}</strong><small>${escapeHTML(item.author || item.year)}</small></div>
     <div class="library-info">
@@ -513,6 +509,7 @@ function filterLibrary(type) {
   const searchNode = document.getElementById(prefix + 'Search');
   const genreNode = document.getElementById(prefix + 'Genre');
   const grid = document.getElementById(prefix + 'Grid');
+
   if (!grid) return;
 
   const search = (searchNode?.value || '').toLocaleLowerCase('ro').trim();
@@ -525,12 +522,14 @@ function filterLibrary(type) {
     const matchesText = !search || text.includes(search);
     const matchesGenre = genre === 'all' || card.dataset.genre === genre;
     const show = matchesText && matchesGenre;
+
     card.hidden = !show;
     if (show) visible++;
   });
 
   const count = document.getElementById(prefix + 'Count');
   const empty = document.getElementById(prefix + 'Empty');
+
   if (count) count.textContent = visible + (isBooks ? ' cărți' : ' filme');
   if (empty) empty.style.display = visible ? 'none' : 'block';
 }
@@ -562,6 +561,7 @@ function restoreFavorites() {
   document.querySelectorAll('.favorite-btn[data-favorite-type]').forEach(button => {
     const key = button.dataset.favoriteType + ':' + button.dataset.favoriteTitle;
     const favorite = libraryFavorites.includes(key);
+
     button.classList.toggle('is-favorite', favorite);
     button.textContent = favorite ? '♥' : '♡';
     button.setAttribute('aria-pressed', String(favorite));
@@ -633,26 +633,33 @@ function renderFavorites() {
 function showLibraryDetails(type, title) {
   const collection = type === 'book' ? books : movies;
   const item = collection.find(entry => entry.title === title);
+
   if (!item) return;
+
   const detail = type === 'book'
     ? `${item.title}\nAutor: ${item.author}\nAn: ${item.year}\nGen: ${item.label}\n\n${item.description}`
     : `${item.title}\nAn: ${item.year}\nGen: ${item.label}\n\n${item.description}`;
+
   alert(detail);
 }
 
 /* MARKETPLACE, DISPOZITIV ȘI PROFIL */
 function toggleConnection() {
   connected = !connected;
+
   const status = document.getElementById('deviceStatus');
   const text = document.getElementById('connectionText');
+
   if (status) status.textContent = connected ? 'DEMO · CONECTATĂ' : 'DEMO · NECONECTATĂ';
   if (text) text.textContent = connected ? 'Conexiune demonstrativă activă' : 'Neconectată';
+
   notify(connected ? 'Dispozitivul demo a fost conectat.' : 'Conexiunea demonstrativă a fost încheiată.');
 }
 
 function setMode(button, mode) {
   document.querySelectorAll('.mode').forEach(item => item.classList.remove('selected'));
   if (button) button.classList.add('selected');
+
   activeMode = mode;
   notify(mode + ' a fost selectat în demonstrație.');
 }
@@ -665,10 +672,12 @@ function chooseChip(button) {
 function saveProfile() {
   const name = document.getElementById('profileName')?.value.trim() || '';
   const email = document.querySelector('#profile input[type="email"]')?.value.trim() || '';
+
   if (!name) {
     notify('Introdu un nume pentru profil.');
     return;
   }
+
   persist(STORAGE.profile, { name, email });
   notify('Profilul a fost salvat pe acest dispozitiv.');
 }
@@ -676,8 +685,10 @@ function saveProfile() {
 function loadProfile() {
   const profile = readStorage(STORAGE.profile, null);
   if (!profile) return;
+
   const name = document.getElementById('profileName');
   const email = document.querySelector('#profile input[type="email"]');
+
   if (name) name.value = profile.name || '';
   if (email) email.value = profile.email || '';
 }
