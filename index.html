@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
+<aside class="sidebar" id="mainSidebar">
   <div class="brand">Dream<span>Lab</span>™</div>
   <div class="tagline">Visele tale. Universul tău.</div>
   <div class="nav-label">Spațiul meu</div>
@@ -34,11 +34,25 @@
   </div>
 </aside>
 
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
 <main class="main">
 <header class="topbar">
-  <div>
-    <div class="mobile-header">DreamLab™</div>
-    <div class="top-left">UNIVERSUL TĂU PERSONAL DE VISE</div>
+  <div class="topbar-left">
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      onclick="toggleSidebar()"
+      aria-label="Deschide meniul"
+      aria-expanded="false"
+      aria-controls="mainSidebar"
+    >☰</button>
+
+    <div>
+      <div class="mobile-header">DreamLab™</div>
+      <div class="top-left">UNIVERSUL TĂU PERSONAL DE VISE</div>
+    </div>
   </div>
   
 <div class="top-right">
@@ -550,8 +564,6 @@
   </div>
 
 </section>
-</main>
-
 </main>
 </div>
 
