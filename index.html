@@ -344,17 +344,52 @@
 </section>
 
 
+
 <section class="page" id="movies">
-  <div class="eyebrow">Universuri cinematografice de vis</div><h1>Filme</h1>
-  <p class="subtitle">Intră într-un univers cinematografic și imaginează-ți o poveste diferită.</p>
-  <div class="grid" style="margin-top:25px">
-    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic fantastic')"><div class="symbol">🐉</div><h3>Fantezie</h3><p>Magie, creaturi mitice și noi aventuri.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic romantic')"><div class="symbol">🎞️</div><h3>Romantism</h3><p>Locuri de neuitat și povești emoționante.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Un univers science-fiction')"><div class="symbol">🚀</div><h3>Science-fiction</h3><p>Explorează lumi îndepărtate și necunoscutul.</p></div>
-    <div class="card category-card" onclick="selectUniverse('Un univers cinematografic misterios')"><div class="symbol">🔮</div><h3>Mister</h3><p>Secrete, suspans și finaluri neașteptate.</p></div>
+  <div class="eyebrow">DREAMLAB™ CINEMA</div>
+  <h1>Universuri cinematografice</h1>
+  <p class="subtitle">Descoperă povești care te inspiră și transformă-le în experiențe personalizate.</p>
+
+  <div class="library-hero">
+    <div>
+      <span class="pill">YOUR NEXT CINEMATIC DREAM</span>
+      <h2>Dincolo de ecran.</h2>
+      <p>Alege un film, descoperă universul său și lasă imaginația să construiască o nouă poveste.</p>
+    </div>
+    <div class="library-hero-symbol">✧</div>
   </div>
-  <button class="primary" style="margin-top:20px" onclick="showPage('create')">Creează un vis inspirat din filme ↗</button>
+
+  <div class="library-toolbar">
+    <input
+      id="movieSearch"
+      type="search"
+      placeholder="Caută un film sau un gen..."
+      aria-label="Caută filme"
+      oninput="filterLibrary('movies')"
+    >
+
+    <select id="movieGenre" aria-label="Filtrează filmele" onchange="filterLibrary('movies')">
+      <option value="all">Toate genurile</option>
+      <option value="romance">Romance</option>
+      <option value="fantasy">Fantasy</option>
+      <option value="scifi">Science-fiction</option>
+      <option value="mystery">Mister</option>
+      <option value="comedy">Comedie</option>
+    </select>
+  </div>
+
+  <div class="section-head">
+    <h2>Colecția DreamLab Cinema</h2>
+    <span class="small" id="movieCount">8 filme</span>
+  </div>
+
+  <div class="library-grid" id="movieGrid"></div>
+
+  <div class="empty" id="movieEmpty" style="display:none">
+    Nu am găsit filme pentru această căutare.
+  </div>
 </section>
+
 
 <section class="page" id="mood">
   <div class="eyebrow">Alege ce vrei să simți</div><h1>Mood Dreams</h1>
