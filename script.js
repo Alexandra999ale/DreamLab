@@ -80,13 +80,80 @@ function notify(message) {
   }, 2800);
 }
 
+/* MENIU LATERAL */
+
+function toggleSidebar() {
+  const isOpen = document.body.classList.contains('sidebar-open');
+
+  if (isOpen) {
+    closeSidebar();
+  } else {
+    document.body.classList.add('sidebar-open');
+
+    const button = document.getElementById('menuToggle');
+    if (button) {
+      button.setAttribute('aria-expanded', 'true');
+      button.setAttribute('aria-label', 'Închide meniul');
+    }
+  }
+}
+
+function closeSidebar() {
+  document.body.classList.remove('sidebar-open');
+
+  const button = document.getElementById('menuToggle');
+  if (button) {
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Deschide meniul');
+  }
+}
+
+/* Închide meniul când apeși Escape */
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeSidebar();
+  }
+});
+
 /* NAVIGARE */
+
 function showPage(id) {
   const target = document.getElementById(id);
   if (!target || !target.classList.contains('page')) {
     console.warn('Secțiunea nu există:', id);
     return;
   }
+
+  closeSidebar();
+
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  target.classList.add('active');
+
+  document.querySelectorAll('[data-page]').forEach(button => {
+    const active = button.dataset.page === id;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (id === 'mydreams' || id === 'home') renderDreams();
+  if (id === 'journal') renderJournals();
+
+  // PAGINA FAVORITE
+  if (id === 'favorites') renderFavorites();
+
+  if (id === 'books') {
+    renderBooks();
+    restoreFavorites();
+  }
+  if (id === 'movies') {
+    ensureMovieControls();
+    renderMovies();
+    restoreFavorites();
+  }
+}
 
   document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
   target.classList.add('active');
