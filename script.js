@@ -337,10 +337,16 @@ if (id === 'calendar') {
   }
 
   if (id === 'movies') {
-    ensureMovieControls();
-    renderMovies();
-    restoreFavorites();
-  }
+  ensureMovieControls();
+  renderMovies();
+  restoreFavorites();
+}
+
+if (id === 'profile') renderSubscriptionUI();
+if (id === 'subscription') renderSubscriptionUI();
+if (id === 'billingHistory') renderBillingHistory();
+if (id === 'checkout') updateCheckoutSummary();
+
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -898,6 +904,394 @@ function saveProfile() {
   persist(STORAGE.profile, { name, email });
   notify('Profilul a fost salvat pe acest dispozitiv.');
 }
+/* =========================================
+   DREAMLAB — SISTEM DEMONSTRATIV ABONAMENTE
+   ========================================= */
+
+const SUBSCRIPTION_STORAGE = {
+  subscription: 'dreamlab_subscription',
+  orders: 'dreamlab_orders',
+  refunds: 'dreamlab_refunds'
+};
+
+const SUBSCRIPTION_PLANS = {
+  free: {
+    name: 'Free',
+    price: 0,
+    label: 'Gratuit'
+  },
+  plus: {
+    name: 'Plus',
+    price: 29.99,
+    label: '29,99 lei / lună'
+  },
+  premium: {
+    name: 'Premium',
+    price: 49.99,
+    label: '49,99 lei / lună'
+  }
+};
+
+let selectedPlan = null;
+
+let subscription = readStorage(
+  SUBSCRIPTION_STORAGE.subscription,
+  {
+    plan: 'free',
+    status: 'active',
+    startDate: null,
+    renewalDate: null,
+    paymentMethod: null
+  }
+);
+
+let billingOrders = readStorage(SUBSCRIPTION_STORAGE.orders, []);
+let refundRequests = readStorage(SUBSCRIPTION_STORAGE.refunds, []);
+
+function saveSubscriptionData() {
+  persist(SUBSCRIPTION_STORAGE.subscription, subscription);
+  persist(SUBSCRIPTION_STORAGE.orders, billingOrders);
+  persist(SUBSCRIPTION_STORAGE.refunds, refundRequests);
+}
+
+function formatPrice(value) {
+  return Number(value).toFixed(2).replace('.', ',') + ' lei';
+}
+
+function formatDate(date) {
+  return new Date(date).toLocaleDateString('ro-RO', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric'
+  });
+}
+
+function getRenewalDate() {
+  const date = new Date();
+  date.setMonth(date.getMonth() + 1);
+  return date.toISOString();
+}
+
+/* SELECTAREA PLANULUI */
+
+function selectPlan(planId) {
+  const plan = SUBSCRIPTION_PLANS[planId];
+
+  if (!plan) {
+    notify('Planul selectat nu există.');
+    return;
+  }
+
+  selectedPlan = planId;
+
+  if (planId === 'free') {
+    subscription = {
+      plan: 'free',
+      status: 'active',
+      startDate: new Date().toISOString(),
+      renewalDate: null,
+      paymentMethod: null
+    };
+
+    saveSubscriptionData();
+    renderSubscriptionUI();
+    showPage('subscription');
+    notify('Ai selectat planul Free.');
+    return;
+  }
+
+  const name = document.getElementById('billingName');
+  const email = document.getElementById('billingEmail');
+
+  const profile = readStorage(STORAGE.profile, {});
+
+  if (name && !name.value) name.value = profile.name || '';
+  if (email && !email.value) email.value = profile.email || '';
+
+  updateCheckoutSummary();
+  showPage('checkout');
+}
+
+/* SUMARUL COMENZII */
+
+function updateCheckoutSummary() {
+  if (!selectedPlan) return;
+
+  const plan = SUBSCRIPTION_PLANS[selectedPlan];
+
+  const name = document.getElementById('checkoutPlanName');
+  const price = document.getElementById('checkoutPlanPrice');
+  const total = document.getElementById('checkoutTotal');
+
+  if (name) name.textContent = plan.name;
+  if (price) price.textContent = formatPrice(plan.price);
+  if (total) total.textContent = formatPrice(plan.price);
+}
+
+/* METODA DE PLATĂ — DOAR INTERFAȚĂ DEMO */
+
+function getSelectedPaymentMethod() {
+  const selected = document.querySelector(
+    'input[name="paymentMethod"]:checked'
+  );
+
+  return selected?.value || 'card';
+}
+
+function updatePaymentFields() {
+  const method = getSelectedPaymentMethod();
+  const cardFields = document.getElementById('cardPaymentFields');
+  const walletInfo = document.getElementById('walletPaymentInfo');
+
+  if (cardFields) {
+    cardFields.style.display = method === 'card' ? 'block' : 'none';
+  }
+
+  if (walletInfo) {
+    walletInfo.style.display =
+      method === 'card' ? 'none' : 'block';
+  }
+}
+
+/* CONFIRMAREA COMENZII DEMONSTRATIVE */
+
+function processDemoCheckout() {
+  if (!selectedPlan || !SUBSCRIPTION_PLANS[selectedPlan]) {
+    notify('Selectează mai întâi un plan.');
+    return;
+  }
+
+  const name = document.getElementById('billingName')?.value.trim();
+  const email = document.getElementById('billingEmail')?.value.trim();
+
+  if (!name || !email || !email.includes('@')) {
+    notify('Completează corect numele și adresa de e-mail.');
+    return;
+  }
+
+  const requiredConsents = [
+    'consentTerms',
+    'consentPrivacy',
+    'consentRecurring'
+  ];
+
+  const missingConsent = requiredConsents.some(id => {
+    return !document.getElementById(id)?.checked;
+  });
+
+  if (missingConsent) {
+    notify('Trebuie să accepți termenii, politica de confidențialitate și condițiile abonamentului.');
+    return;
+  }
+
+  const method = getSelectedPaymentMethod();
+  const plan = SUBSCRIPTION_PLANS[selectedPlan];
+
+  const order = {
+    id: 'DL-' + Date.now().toString().slice(-8),
+    plan: selectedPlan,
+    planName: plan.name,
+    amount: plan.price,
+    paymentMethod: method,
+    date: new Date().toISOString(),
+    status: 'Simulare confirmată'
+  };
+
+  billingOrders.unshift(order);
+
+  subscription = {
+    plan: selectedPlan,
+    status: 'active',
+    startDate: order.date,
+    renewalDate: getRenewalDate(),
+    paymentMethod: method
+  };
+
+  saveSubscriptionData();
+
+  const confirmationFields = {
+    confirmationOrderId: order.id,
+    confirmationPlan: plan.name,
+    confirmationAmount: formatPrice(plan.price),
+    confirmationMethod: method === 'card'
+      ? 'Card bancar (demo)'
+      : method === 'apple'
+        ? 'Apple Pay (demo)'
+        : 'Google Pay (demo)',
+    confirmationDate: formatDate(order.date)
+  };
+
+  Object.entries(confirmationFields).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  });
+
+  renderSubscriptionUI();
+  renderBillingHistory();
+  showPage('orderConfirmation');
+
+  notify('Comanda demonstrativă a fost confirmată.');
+}
+
+/* ADMINISTRAREA ABONAMENTULUI */
+
+function renderSubscriptionUI() {
+  const plan = SUBSCRIPTION_PLANS[subscription.plan] ||
+    SUBSCRIPTION_PLANS.free;
+
+  const fields = {
+    currentPlanName: plan.name,
+    currentPlanPrice: formatPrice(plan.price),
+    currentPlanStatus: subscription.status === 'cancelled'
+      ? 'Anulat'
+      : 'Activ',
+    currentPaymentMethod: subscription.paymentMethod === 'apple'
+      ? 'Apple Pay'
+      : subscription.paymentMethod === 'google'
+        ? 'Google Pay'
+        : subscription.paymentMethod === 'card'
+          ? 'Card bancar (demo)'
+          : 'Nicio metodă selectată',
+    currentStartDate: subscription.startDate
+      ? formatDate(subscription.startDate)
+      : '—',
+    currentRenewalDate: subscription.renewalDate
+      ? formatDate(subscription.renewalDate)
+      : '—'
+  };
+
+  Object.entries(fields).forEach(([id, value]) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  });
+
+  const profilePlan = document.getElementById('profileCurrentPlan');
+  if (profilePlan) profilePlan.textContent = plan.name;
+
+  const profileStatus = document.getElementById('profilePlanStatus');
+  if (profileStatus) {
+    profileStatus.textContent =
+      subscription.status === 'cancelled' ? 'Anulat' : 'Activ';
+  }
+}
+
+/* ANULAREA ABONAMENTULUI */
+
+function confirmCancellation() {
+  const reason = document.getElementById('cancelReason')?.value || '';
+
+  if (!reason) {
+    notify('Selectează motivul anulării.');
+    return;
+  }
+
+  if (!confirm('Sigur dorești să anulezi abonamentul?')) return;
+
+  subscription = {
+    ...subscription,
+    plan: 'free',
+    status: 'cancelled',
+    renewalDate: null,
+    cancellationDate: new Date().toISOString(),
+    cancellationReason: reason
+  };
+
+  saveSubscriptionData();
+  renderSubscriptionUI();
+
+  showPage('subscription');
+  notify('Abonamentul a fost anulat în demonstrație.');
+}
+
+/* SOLICITAREA RAMBURSĂRII */
+
+function submitRefundRequest() {
+  const orderId = document.getElementById('refundOrderId')?.value.trim();
+  const reason = document.getElementById('refundReason')?.value || '';
+  const details = document.getElementById('refundDetails')?.value.trim() || '';
+  const accepted = document.getElementById('refundPolicyConsent')?.checked;
+
+  if (!orderId || !reason) {
+    notify('Completează numărul comenzii și motivul solicitării.');
+    return;
+  }
+
+  if (!accepted) {
+    notify('Trebuie să confirmi că ai citit politica de rambursare.');
+    return;
+  }
+
+  const request = {
+    id: 'RF-' + Date.now().toString().slice(-8),
+    orderId,
+    reason,
+    details,
+    date: new Date().toISOString(),
+    status: 'Solicitare înregistrată demonstrativ'
+  };
+
+  refundRequests.unshift(request);
+  persist(SUBSCRIPTION_STORAGE.refunds, refundRequests);
+
+  const requestId = document.getElementById('refundConfirmationId');
+  if (requestId) requestId.textContent = request.id;
+
+  const result = document.getElementById('refundConfirmation');
+  if (result) result.style.display = 'block';
+
+  notify('Solicitarea demonstrativă a fost înregistrată.');
+}
+
+/* ISTORICUL COMENZILOR */
+
+function renderBillingHistory() {
+  const container = document.getElementById('billingHistoryList');
+  if (!container) return;
+
+  if (!billingOrders.length) {
+    container.innerHTML =
+      '<div class="empty">Nu există comenzi înregistrate.</div>';
+    return;
+  }
+
+  container.innerHTML = billingOrders.map(order => `
+    <div class="history-item">
+      <div>
+        <strong>${escapeHTML(order.planName)}</strong>
+        <span>${escapeHTML(order.id)} · ${formatDate(order.date)}</span>
+        <span>${escapeHTML(order.status)}</span>
+      </div>
+      <div>
+        <strong>${formatPrice(order.amount)}</strong>
+        <span>${escapeHTML(order.paymentMethod)}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* PRECOMPLETAREA FORMULARULUI DE RAMBURSARE */
+
+function prepareRefund(orderId) {
+  const input = document.getElementById('refundOrderId');
+  if (input) input.value = orderId || '';
+
+  showPage('refund');
+}
+
+/* INIȚIALIZARE */
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderSubscriptionUI();
+  renderBillingHistory();
+
+  document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+    input.addEventListener('change', updatePaymentFields);
+  });
+
+  updatePaymentFields();
+  updateCheckoutSummary();
+});
+
 
 function loadProfile() {
   const profile = readStorage(STORAGE.profile, null);
