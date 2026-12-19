@@ -26,6 +26,7 @@
   <button class="nav-btn" data-page="market"><span class="nav-icon">◇</span> Marketplace</button>
   <div class="nav-label">Experiența mea</div>
   <button class="nav-btn" data-page="journal"><span class="nav-icon">✎</span> Jurnalul viselor</button>
+  <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span> Dream Calendar</button>
   <button class="nav-btn" data-page="tracker"><span class="nav-icon">◷</span> Monitorizarea somnului</button>
   <button class="nav-btn" data-page="device"><span class="nav-icon">◉</span> Perna mea</button>
   <div class="sidebar-bottom">
@@ -57,17 +58,13 @@
   
 <div class="top-right">
 <button class="icon-btn" onclick="showPage('journal')" title="Jurnalul viselor">✎</button>
-
 <button class="icon-btn" onclick="showPage('device')" title="Dispozitiv">◉</button>
-
 <button class="icon-btn favorites-header-btn" onclick="showPage('favorites')" title="Favorite" aria-label="Deschide favoritele">
   ♡
   <span id="favoritesBadge" class="favorites-badge" style="display:none">0</span>
 </button>
-
 <button class="avatar profile-avatar-btn" onclick="showPage('profile')" title="Profil">A</button>
 </div>
-
 </header>
 
 <section class="page active" id="home">
@@ -123,17 +120,14 @@
       <h2>Configurează-ți visul</h2>
       <span class="pill">CREATIVE STUDIO</span>
     </div>
-
     <div class="field">
       <label for="dreamTitle">Numele experienței</label>
       <input id="dreamTitle" type="text" placeholder="Ex: O noapte în Paris">
     </div>
-
     <div class="field">
       <label for="dreamPrompt">Descrie visul pe care ți-l imaginezi</label>
       <textarea id="dreamPrompt" placeholder="Descrie locurile, întâmplările și detaliile pe care ai vrea să le regăsești în experiența ta..."></textarea>
     </div>
-
     <div class="form-grid">
       <div class="field">
         <label for="dreamSetting">Universul visului</label>
@@ -148,7 +142,6 @@
           <option value="un sat de poveste">Sat de poveste</option>
         </select>
       </div>
-
       <div class="field">
         <label for="dreamAtmosphere">Atmosfera</label>
         <select id="dreamAtmosphere">
@@ -161,7 +154,6 @@
           <option value="Dreamy">Dreamy</option>
         </select>
       </div>
-
       <div class="field">
         <label for="dreamEmotion">Emoția principală</label>
         <select id="dreamEmotion">
@@ -173,7 +165,6 @@
           <option value="Nostalgie">Nostalgie</option>
         </select>
       </div>
-
       <div class="field">
         <label for="dreamStyle">Stilul experienței</label>
         <select id="dreamStyle">
@@ -186,12 +177,10 @@
         </select>
       </div>
     </div>
-
     <div class="field">
       <label for="dreamCharacters">Personaje sau elemente speciale</label>
       <input id="dreamCharacters" type="text" placeholder="Ex: o persoană dragă, fluturi, stele, animale...">
     </div>
-
     <div class="field">
       <label for="dreamDuration">Durata experienței</label>
       <select id="dreamDuration">
@@ -202,7 +191,6 @@
         <option value="60 minute">60 minute</option>
       </select>
     </div>
-
     <div class="field">
       <label for="dreamMode">Modul de experiență</label>
       <select id="dreamMode">
@@ -211,13 +199,11 @@
         <option value="Lucid Dream">Lucid Dream</option>
       </select>
     </div>
-
     <div class="row" style="flex-wrap:wrap">
       <button class="primary" onclick="generateDream()">✧ Creează experiența</button>
       <button class="secondary" onclick="saveDream()">Salvează visul</button>
     </div>
   </div>
-
   <div class="dream-studio-side">
     <div class="preview-box">
       <div class="eyebrow">YOUR CREATIVE SPACE</div>
@@ -244,12 +230,10 @@
 </div>
 </section>
 
-
 <section class="page" id="books">
   <div class="eyebrow">DREAMLAB™ LIBRARY</div>
   <h1>Biblioteca de povești</h1>
   <p class="subtitle">Descoperă povești care îți pot inspira următorul vis.</p>
-
   <div class="library-hero">
     <div>
       <span class="pill">YOUR NEXT DREAM STARTS HERE</span>
@@ -258,7 +242,6 @@
     </div>
     <div class="library-hero-symbol">✧</div>
   </div>
-
   <div class="library-toolbar">
     <input id="bookSearch" type="search" placeholder="Caută o carte, un autor sau un gen..." oninput="filterLibrary('books')">
     <select id="bookGenre" onchange="filterLibrary('books')">
@@ -269,14 +252,11 @@
       <option value="classic">Clasice</option>
     </select>
   </div>
-
   <div class="section-head">
     <h2>Colecția DreamLab</h2>
     <span class="small" id="bookCount">6 povești</span>
   </div>
-
   <div class="library-grid" id="bookGrid">
-
     <article class="library-card" data-genre="classic" data-search="mandrie si prejudecata jane austen romance clasic">
       <div class="library-cover cover-rose"><span>01</span><strong>Mândrie și prejudecată</strong><small>JANE AUSTEN</small></div>
       <div class="library-info">
@@ -290,7 +270,6 @@
         </div>
       </div>
     </article>
-
     <article class="library-card" data-genre="classic" data-search="crima si pedeapsa dostoevsky dostoevski clasic psihologic">
       <div class="library-cover cover-night"><span>02</span><strong>Crimă și pedeapsă</strong><small>F. DOSTOEVSKI</small></div>
       <div class="library-info">
@@ -304,7 +283,6 @@
         </div>
       </div>
     </article>
-
     <article class="library-card" data-genre="fantasy" data-search="alice in tara minunilor lewis carroll fantasy">
       <div class="library-cover cover-lilac"><span>03</span><strong>Alice în Țara Minunilor</strong><small>LEWIS CARROLL</small></div>
       <div class="library-info">
@@ -318,7 +296,6 @@
         </div>
       </div>
     </article>
-
     <article class="library-card" data-genre="romance" data-search="la rascruce de vanturi emily bronte romance">
       <div class="library-cover cover-plum"><span>04</span><strong>La răscruce de vânturi</strong><small>EMILY BRONTË</small></div>
       <div class="library-info">
@@ -332,7 +309,6 @@
         </div>
       </div>
     </article>
-
     <article class="library-card" data-genre="mystery" data-search="portretul lui dorian gray oscar wilde mister">
       <div class="library-cover cover-gold"><span>05</span><strong>Portretul lui Dorian Gray</strong><small>OSCAR WILDE</small></div>
       <div class="library-info">
@@ -346,7 +322,6 @@
         </div>
       </div>
     </article>
-
     <article class="library-card" data-genre="fantasy" data-search="micul print antoine de saint exupery fantasy">
       <div class="library-cover cover-blue"><span>06</span><strong>Micul Prinț</strong><small>ANTOINE DE SAINT-EXUPÉRY</small></div>
       <div class="library-info">
@@ -360,19 +335,14 @@
         </div>
       </div>
     </article>
-
   </div>
-
   <div class="empty" id="bookEmpty" style="display:none">Nu am găsit povești pentru această căutare.</div>
 </section>
-
-
 
 <section class="page" id="movies">
   <div class="eyebrow">DREAMLAB™ CINEMA</div>
   <h1>Universuri cinematografice</h1>
   <p class="subtitle">Descoperă povești care te inspiră și transformă-le în experiențe personalizate.</p>
-
   <div class="library-hero">
     <div>
       <span class="pill">YOUR NEXT CINEMATIC DREAM</span>
@@ -381,16 +351,8 @@
     </div>
     <div class="library-hero-symbol">✧</div>
   </div>
-
   <div class="library-toolbar">
-    <input
-      id="movieSearch"
-      type="search"
-      placeholder="Caută un film sau un gen..."
-      aria-label="Caută filme"
-      oninput="filterLibrary('movies')"
-    >
-
+    <input id="movieSearch" type="search" placeholder="Caută un film sau un gen..." aria-label="Caută filme" oninput="filterLibrary('movies')">
     <select id="movieGenre" aria-label="Filtrează filmele" onchange="filterLibrary('movies')">
       <option value="all">Toate genurile</option>
       <option value="romance">Romance</option>
@@ -400,19 +362,13 @@
       <option value="comedy">Comedie</option>
     </select>
   </div>
-
   <div class="section-head">
     <h2>Colecția DreamLab Cinema</h2>
     <span class="small" id="movieCount">8 filme</span>
   </div>
-
   <div class="library-grid" id="movieGrid"></div>
-
-  <div class="empty" id="movieEmpty" style="display:none">
-    Nu am găsit filme pentru această căutare.
-  </div>
+  <div class="empty" id="movieEmpty" style="display:none">Nu am găsit filme pentru această căutare.</div>
 </section>
-
 
 <section class="page" id="mood">
   <div class="eyebrow">Alege ce vrei să simți</div><h1>Mood Dreams</h1>
@@ -461,12 +417,83 @@
   <div class="eyebrow">Spațiul tău privat</div><h1>Jurnalul viselor</h1>
   <p class="subtitle">Înregistrează-ți experiențele, gândurile și amintirile.</p>
   <div class="card" style="margin-top:24px">
-    <div class="field"><label>Titlul însemnării</label><input id="journalTitle" placeholder="Un vis pe care vreau să mi-l amintesc"></div>
-    <div class="field"><label>Însemnarea ta</label><textarea id="journalText" placeholder="Scrie despre experiența ta..."></textarea></div>
+    <div class="field"><label for="journalTitle">Titlul însemnării</label><input id="journalTitle" placeholder="Un vis pe care vreau să mi-l amintesc"></div>
+    <div class="field"><label for="journalText">Însemnarea ta</label><textarea id="journalText" placeholder="Scrie despre experiența ta..."></textarea></div>
     <button class="primary" onclick="saveJournal()">Salvează însemnarea</button>
   </div>
   <div class="section-head"><h2>Istoricul jurnalului</h2></div>
   <div class="card" id="journalEntries"><div class="empty">Jurnalul tău privat este gol.</div></div>
+</section>
+
+<!-- DREAM CALENDAR -->
+<section class="page" id="calendar">
+  <div class="eyebrow">Poveștile tale, zi după zi</div>
+  <h1>Dream Calendar</h1>
+  <p class="subtitle">Un spațiu în care îți poți urmări visele și amintirile, organizate în timp.</p>
+
+  <div class="calendar-layout" style="margin-top:25px">
+    <div class="card calendar-main-card">
+      <div class="row calendar-heading">
+        <div>
+          <span class="pill">JURNALUL TĂU ÎN TIMP</span>
+          <h2 id="calendarMonthLabel" style="margin:12px 0 0">Luna curentă</h2>
+        </div>
+        <div class="calendar-navigation">
+          <button class="secondary" type="button" id="calendarPrev" aria-label="Luna precedentă">‹</button>
+          <button class="secondary" type="button" id="calendarToday">Astăzi</button>
+          <button class="secondary" type="button" id="calendarNext" aria-label="Luna următoare">›</button>
+        </div>
+      </div>
+
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mie</span>
+        <span>Joi</span>
+        <span>Vin</span>
+        <span>Sâm</span>
+        <span>Dum</span>
+      </div>
+
+      <div class="calendar-days" id="calendarDays" aria-label="Zilele lunii">
+        <div class="empty">Calendarul va apărea aici.</div>
+      </div>
+
+      <div class="calendar-legend">
+        <span><i class="calendar-dot"></i> Zi cu însemnări</span>
+        <span><i class="calendar-today-dot"></i> Astăzi</span>
+      </div>
+    </div>
+
+    <div class="card calendar-day-card">
+      <div class="eyebrow">ZIUA SELECTATĂ</div>
+      <h2 id="selectedDateLabel">Alege o zi</h2>
+      <p class="subtitle" id="selectedDateDescription">Însemnările tale pentru această zi vor apărea aici.</p>
+      <div id="calendarDayEntries" class="calendar-entry-list">
+        <div class="empty">Selectează o zi din calendar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card calendar-add-card" style="margin-top:18px">
+    <div class="eyebrow">PĂSTREAZĂ-ȚI AMINTIRILE</div>
+    <h2>Adaugă o însemnare</h2>
+    <p class="subtitle">Poți înregistra un vis direct din calendar. Însemnarea va apărea și în jurnalul tău.</p>
+
+    <div class="field">
+      <label for="calendarEntryDate">Data visului</label>
+      <input type="date" id="calendarEntryDate">
+    </div>
+    <div class="field">
+      <label for="calendarEntryTitle">Titlul însemnării</label>
+      <input type="text" id="calendarEntryTitle" placeholder="Cum ai numi acest vis?">
+    </div>
+    <div class="field">
+      <label for="calendarEntryText">Descrierea visului</label>
+      <textarea id="calendarEntryText" placeholder="Scrie aici ce îți amintești..."></textarea>
+    </div>
+    <button class="primary" type="button" id="saveCalendarEntry">Salvează în calendar</button>
+  </div>
 </section>
 
 <section class="page" id="tracker">
@@ -531,11 +558,9 @@
 </section>
   
 <section class="page" id="favorites">
-
   <div class="eyebrow">COLECȚIA TA PERSONALĂ</div>
   <h1>Favoritele mele</h1>
   <p class="subtitle">Toate poveștile și universurile pe care vrei să le păstrezi aproape.</p>
-
   <div class="favorites-hero">
     <div>
       <span class="pill">YOUR PERSONAL COLLECTION</span>
@@ -544,25 +569,18 @@
     </div>
     <div class="favorites-hero-symbol">♡</div>
   </div>
-
   <div class="section-head">
     <h2>📚 Cărți salvate</h2>
     <span class="small" id="favoriteBookCount">0 cărți</span>
   </div>
   <div class="library-grid" id="favoriteBooksGrid"></div>
-  <div class="empty" id="favoriteBooksEmpty">
-    Nu ai salvat încă nicio carte.
-  </div>
-
+  <div class="empty" id="favoriteBooksEmpty">Nu ai salvat încă nicio carte.</div>
   <div class="section-head" style="margin-top:35px">
     <h2>🎬 Filme salvate</h2>
     <span class="small" id="favoriteMovieCount">0 filme</span>
   </div>
   <div class="library-grid" id="favoriteMoviesGrid"></div>
-  <div class="empty" id="favoriteMoviesEmpty">
-    Nu ai salvat încă niciun film.
-  </div>
-
+  <div class="empty" id="favoriteMoviesEmpty">Nu ai salvat încă niciun film.</div>
 </section>
 </main>
 </div>
