@@ -60,7 +60,17 @@ function changeCalendarMonth(direction) {
 
   renderCalendar();
 }
+function goToCalendarToday() {
+  const today = new Date();
 
+  calendarDate = new Date(today.getFullYear(), today.getMonth(), 1);
+  selectedCalendarDate = getLocalDateString(today);
+
+  const dateInput = document.getElementById('calendarEntryDate');
+  if (dateInput) dateInput.value = selectedCalendarDate;
+
+  renderCalendar();
+}
 function selectCalendarDay(date) {
   selectedCalendarDate = date;
 
