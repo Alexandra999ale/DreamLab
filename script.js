@@ -1061,31 +1061,25 @@ function processDemoCheckout() {
     return;
   }
 
-  const name = document.getElementById('billingName')?.value.trim();
-  const email = document.getElementById('billingEmail')?.value.trim();
-
-  if (!name || !email || !email.includes('@')) {
-    notify('Completează corect numele și adresa de e-mail.');
-    return;
-  }
-
+  // Verificăm doar acordurile necesare pentru demonstrație.
   const requiredConsents = [
     'consentTerms',
     'consentPrivacy',
     'consentRecurring'
   ];
 
-  const missingConsent = requiredConsents.some(id => {
-    return !document.getElementById(id)?.checked;
-  });
+  const missingConsent = requiredConsents.some(id =>
+    !document.getElementById(id)?.checked
+  );
 
   if (missingConsent) {
-    notify('Trebuie să accepți termenii, politica de confidențialitate și condițiile abonamentului.');
+    notify('Bifează acordurile necesare pentru a continua.');
     return;
   }
 
   const method = getSelectedPaymentMethod();
   const plan = SUBSCRIPTION_PLANS[selectedPlan];
+  const orderDate = new Date().toISOString();
 
   const order = {
     id: 'DL-' + Date.now().toString().slice(-8),
@@ -1093,16 +1087,17 @@ function processDemoCheckout() {
     planName: plan.name,
     amount: plan.price,
     paymentMethod: method,
-    date: new Date().toISOString(),
-    status: 'Simulare confirmată'
+    date: orderDate,
+    status: 'Comandă demonstrativă confirmată'
   };
 
   billingOrders.unshift(order);
 
+  // Actualizăm automat abonamentul curent.
   subscription = {
     plan: selectedPlan,
     status: 'active',
-    startDate: order.date,
+    startDate: orderDate,
     renewalDate: getRenewalDate(),
     paymentMethod: method
   };
@@ -1118,7 +1113,7 @@ function processDemoCheckout() {
       : method === 'apple'
         ? 'Apple Pay (demo)'
         : 'Google Pay (demo)',
-    confirmationDate: formatDate(order.date)
+    confirmationDate: formatDate(orderDate)
   };
 
   Object.entries(confirmationFields).forEach(([id, value]) => {
@@ -1128,9 +1123,10 @@ function processDemoCheckout() {
 
   renderSubscriptionUI();
   renderBillingHistory();
+
   showPage('orderConfirmation');
 
-  notify('Comanda demonstrativă a fost confirmată.');
+  notify('Comanda demonstrativă a fost finalizată cu succes!');
 }
 
 /* ADMINISTRAREA ABONAMENTULUI */
