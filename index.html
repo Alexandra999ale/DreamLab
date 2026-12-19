@@ -439,9 +439,9 @@
           <h2 id="calendarMonthLabel" style="margin:12px 0 0">Luna curentă</h2>
         </div>
         <div class="calendar-navigation">
-          <button class="secondary" type="button" id="calendarPrev" aria-label="Luna precedentă">‹</button>
-          <button class="secondary" type="button" id="calendarToday">Astăzi</button>
-          <button class="secondary" type="button" id="calendarNext" aria-label="Luna următoare">›</button>
+          <button class="secondary" type="button" onclick="changeCalendarMonth(-1)" aria-label="Luna precedentă">‹</button>
+<button class="secondary" type="button" onclick="goToCalendarToday()">Astăzi</button>
+<button class="secondary" type="button" onclick="changeCalendarMonth(1)" aria-label="Luna următoare">›</button>
         </div>
       </div>
 
@@ -467,7 +467,7 @@
 
     <div class="card calendar-day-card">
       <div class="eyebrow">ZIUA SELECTATĂ</div>
-      <h2 id="selectedDateLabel">Alege o zi</h2>
+      <h2 id="calendarSelectedDate">Alege o zi</h2>
       <p class="subtitle" id="selectedDateDescription">Însemnările tale pentru această zi vor apărea aici.</p>
       <div id="calendarDayEntries" class="calendar-entry-list">
         <div class="empty">Selectează o zi din calendar.</div>
