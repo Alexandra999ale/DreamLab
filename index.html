@@ -535,27 +535,542 @@
   </div>
 </section>
 
+
 <section class="page" id="profile">
-  <div class="eyebrow">Contul tău</div><h1>Profil și setări</h1>
-  <div class="card" style="margin-top:24px">
-    <div class="row"><div class="row"><div class="avatar" style="width:55px;height:55px">A</div><div><h3 style="margin-bottom:5px">Alexandra</h3><p class="small">Membru DreamLab</p></div></div><span class="pill">PLAN GRATUIT</span></div>
-    <div class="field"><label>Numele afișat</label><input value="Alexandra" id="profileName"></div>
-    <div class="field"><label>E-mail</label><input value="alexandra@example.com" type="email"></div>
-    <button class="primary" onclick="notify('Setările profilului au fost salvate în această demonstrație.')">Salvează profilul</button>
+  <div class="eyebrow">CONTUL TĂU DREAMLAB</div>
+  <h1>Profil și setări</h1>
+
+  <div class="card subscription-profile">
+    <div class="row">
+      <div class="row">
+        <div class="avatar" style="width:55px;height:55px">A</div>
+        <div>
+          <h3 id="profileDisplayName">Alexandra</h3>
+          <p class="small">Membru DreamLab</p>
+        </div>
+      </div>
+      <span class="pill" id="profilePlanBadge">PLAN GRATUIT</span>
+    </div>
+    <div class="field">
+      <label for="profileName">Numele afișat</label>
+      <input value="Alexandra" id="profileName">
+    </div>
+    <div class="field">
+      <label for="profileEmail">E-mail</label>
+      <input value="alexandra@example.com" type="email" id="profileEmail">
+    </div>
+    <button class="primary" onclick="saveProfile()">Salvează profilul</button>
   </div>
-  <div class="section-head"><h2>Planuri de abonament</h2></div>
-  <div class="grid">
-    <div class="card"><span class="pill">PLANUL ACTUAL</span><h3 style="margin-top:13px">Free</h3><p class="small">Funcții de bază, colecții limitate și generări Dream AI.</p></div>
-    <div class="card"><span class="pill">PLUS</span><h3 style="margin-top:13px">Plus</h3><p class="small">Mai multe generări AI, personalizare extinsă și colecții suplimentare.</p></div>
-    <div class="card"><span class="pill">PREMIUM</span><h3 style="margin-top:13px">Premium</h3><p class="small">Acces extins la experiența DreamLab și Marketplace.</p></div>
+
+  <div class="section-head">
+    <h2>Planul tău DreamLab</h2>
+    <button class="ghost" onclick="showPage('subscription')">Gestionează abonamentul ↗</button>
   </div>
-  <div class="card" style="margin-top:17px">
-    <h3>Preferințe și confidențialitate</h3>
-    <div class="list-item row"><span class="small">Notificări</span><input type="checkbox" checked></div>
-    <div class="list-item row"><span class="small">Jurnal privat al viselor</span><input type="checkbox" checked></div>
-    <div class="list-item row"><span class="small">Recomandări personalizate</span><input type="checkbox" checked></div>
+
+  <div class="card current-plan-card">
+    <div class="row">
+      <div>
+        <span class="eyebrow">ABONAMENT ACTIV</span>
+        <h2 id="currentPlanName">Free</h2>
+        <p class="small" id="currentPlanDescription">Acces la funcțiile de bază DreamLab.</p>
+      </div>
+      <span class="pill" id="currentPlanStatus">ACTIV</span>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <span class="small">Următoarea dată de facturare</span>
+      <strong id="nextBillingDate">—</strong>
+    </div>
+    <button class="primary" style="margin-top:18px" onclick="showPage('plans')">Descoperă planurile</button>
+  </div>
+
+  <div class="section-head">
+    <h2>Alege experiența potrivită</h2>
+    <span class="small">Planuri DreamLab</span>
+  </div>
+
+  <div class="subscription-grid">
+    <article class="card subscription-card">
+      <span class="pill">STARTER</span>
+      <h2>Free</h2>
+      <div class="subscription-price">0 <small>lei / lună</small></div>
+      <p class="small">Pentru cei care vor să descopere universul DreamLab.</p>
+      <ul class="subscription-features">
+        <li>Acces la biblioteca de vise</li>
+        <li>Jurnal personal</li>
+        <li>Dream Calendar</li>
+        <li>Număr limitat de creații</li>
+      </ul>
+      <button class="secondary" onclick="selectPlan('free')">Plan gratuit</button>
+    </article>
+
+    <article class="card subscription-card featured-plan">
+      <span class="pill">CEL MAI POPULAR</span>
+      <h2>Plus</h2>
+      <div class="subscription-price">29,99 <small>lei / lună</small></div>
+      <p class="small">Mai multă libertate pentru explorarea viselor.</p>
+      <ul class="subscription-features">
+        <li>Tot ce include Free</li>
+        <li>Mai multe creații Dream AI</li>
+        <li>Personalizare extinsă</li>
+        <li>Colecții premium</li>
+        <li>Experiențe suplimentare</li>
+      </ul>
+      <button class="primary" onclick="selectPlan('plus')">Alege Plus</button>
+    </article>
+
+    <article class="card subscription-card">
+      <span class="pill">EXPERIENȚĂ COMPLETĂ</span>
+      <h2>Premium</h2>
+      <div class="subscription-price">49,99 <small>lei / lună</small></div>
+      <p class="small">Acces extins la universul și funcțiile DreamLab.</p>
+      <ul class="subscription-features">
+        <li>Tot ce include Plus</li>
+        <li>Acces extins la Dream AI</li>
+        <li>Bibliotecă premium</li>
+        <li>Marketplace extins</li>
+        <li>Personalizare avansată</li>
+        <li>Prioritate în experiențele noi</li>
+      </ul>
+      <button class="primary" onclick="selectPlan('premium')">Alege Premium</button>
+    </article>
+  </div>
+
+  <div class="section-head">
+    <h2>Setări și confidențialitate</h2>
+  </div>
+  <div class="card">
+    <div class="list-item row">
+      <span class="small">Notificări</span>
+      <input type="checkbox" id="prefNotifications" checked>
+    </div>
+    <div class="list-item row">
+      <span class="small">Jurnal privat al viselor</span>
+      <input type="checkbox" id="prefPrivateJournal" checked>
+    </div>
+    <div class="list-item row">
+      <span class="small">Recomandări personalizate</span>
+      <input type="checkbox" id="prefRecommendations" checked>
+    </div>
+    <button class="ghost" onclick="showPage('privacy')">Politica de confidențialitate ↗</button>
+    <button class="ghost" onclick="showPage('terms')">Termeni și condiții ↗</button>
   </div>
 </section>
+
+<!-- DREAMLAB SUBSCRIPTION PLANS -->
+<section class="page" id="plans">
+  <div class="eyebrow">DREAMLAB MEMBERSHIP</div>
+  <h1>Alege-ți abonamentul</h1>
+  <p class="subtitle">Descoperă planul care îți oferă experiența potrivită în universul DreamLab.</p>
+
+  <div class="subscription-grid" style="margin-top:28px">
+    <article class="card subscription-card">
+      <span class="pill">STARTER</span>
+      <h2>Free</h2>
+      <div class="subscription-price">0 <small>lei / lună</small></div>
+      <p class="small">Descoperă universul DreamLab.</p>
+      <ul class="subscription-features">
+        <li>Bibliotecă de vise</li>
+        <li>Jurnal și calendar</li>
+        <li>Funcții de bază</li>
+      </ul>
+      <button class="secondary" onclick="selectPlan('free')">Continuă cu Free</button>
+    </article>
+
+    <article class="card subscription-card featured-plan">
+      <span class="pill">CEL MAI POPULAR</span>
+      <h2>Plus</h2>
+      <div class="subscription-price">29,99 <small>lei / lună</small></div>
+      <p class="small">Mai multă libertate creativă.</p>
+      <ul class="subscription-features">
+        <li>Tot ce include Free</li>
+        <li>Generări Dream AI suplimentare</li>
+        <li>Personalizare extinsă</li>
+        <li>Colecții premium</li>
+      </ul>
+      <button class="primary" onclick="selectPlan('plus')">Alege Plus</button>
+    </article>
+
+    <article class="card subscription-card">
+      <span class="pill">PREMIUM</span>
+      <h2>Premium</h2>
+      <div class="subscription-price">49,99 <small>lei / lună</small></div>
+      <p class="small">Experiența DreamLab completă.</p>
+      <ul class="subscription-features">
+        <li>Tot ce include Plus</li>
+        <li>Acces extins la Dream AI</li>
+        <li>Marketplace extins</li>
+        <li>Bibliotecă premium</li>
+        <li>Personalizare avansată</li>
+      </ul>
+      <button class="primary" onclick="selectPlan('premium')">Alege Premium</button>
+    </article>
+  </div>
+
+  <p class="small" style="margin-top:20px">
+    Abonamentele sunt prezentate cu prețuri lunare. Înainte de confirmarea comenzii vei putea consulta toate condițiile aplicabile.
+  </p>
+  <button class="ghost" onclick="showPage('terms')">Consultă termenii abonamentelor ↗</button>
+</section>
+
+<!-- CHECKOUT -->
+<section class="page" id="checkout">
+  <div class="eyebrow">DREAMLAB SECURE CHECKOUT</div>
+  <h1>Finalizează comanda</h1>
+  <p class="subtitle">Verifică planul ales, completează informațiile necesare și confirmă acordurile înainte de continuare.</p>
+
+  <div class="checkout-layout" style="margin-top:25px">
+    <div class="card">
+      <h2>Informații de facturare</h2>
+      <div class="field">
+        <label for="checkoutName">Nume complet</label>
+        <input id="checkoutName" autocomplete="name" placeholder="Nume și prenume">
+      </div>
+      <div class="field">
+        <label for="checkoutEmail">Adresă de e-mail</label>
+        <input id="checkoutEmail" type="email" autocomplete="email" placeholder="nume@email.com">
+      </div>
+      <div class="field">
+        <label for="checkoutCountry">Țară</label>
+        <select id="checkoutCountry">
+          <option value="România">România</option>
+          <option value="Germania">Germania</option>
+          <option value="Franța">Franța</option>
+          <option value="Italia">Italia</option>
+          <option value="Spania">Spania</option>
+          <option value="Altă țară">Altă țară</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="checkoutAddress">Adresă de facturare</label>
+        <input id="checkoutAddress" autocomplete="street-address" placeholder="Stradă, număr, localitate">
+      </div>
+
+      <div class="divider"></div>
+      <h2>Metodă de plată</h2>
+      <div class="payment-methods">
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="card" checked>
+          <span>💳 Card bancar</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="apple">
+          <span> Apple Pay</span>
+        </label>
+        <label class="payment-option">
+          <input type="radio" name="paymentMethod" value="google">
+          <span> Google Pay</span>
+        </label>
+      </div>
+
+      <div id="cardPaymentFields">
+        <div class="field">
+          <label for="cardName">Numele titularului</label>
+          <input id="cardName" autocomplete="cc-name" placeholder="Numele de pe card">
+        </div>
+        <div class="field">
+          <label for="cardNumber">Numărul cardului</label>
+          <input id="cardNumber" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cardExpiry">Data expirării</label>
+            <input id="cardExpiry" placeholder="LL/AA" maxlength="5" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="cardCvc">Cod de securitate</label>
+            <input id="cardCvc" inputmode="numeric" maxlength="4" placeholder="CVC" autocomplete="off">
+          </div>
+        </div>
+        <p class="small">Nu introduce datele unui card real. Formularul este destinat exclusiv simulării fluxului de checkout.</p>
+      </div>
+
+      <div id="walletPaymentInfo" class="preview-box" style="display:none">
+        <h3>Plată prin portofel digital</h3>
+        <p class="subtitle">Vei putea parcurge o simulare a confirmării prin Apple Pay sau Google Pay.</p>
+      </div>
+    </div>
+
+    <div class="card checkout-summary">
+      <span class="pill">REZUMATUL COMENZII</span>
+      <h2 id="checkoutPlanName">DreamLab Plus</h2>
+      <p class="small" id="checkoutPlanDescription">Abonament lunar</p>
+      <div class="divider"></div>
+      <div class="row">
+        <span class="small">Subtotal</span>
+        <strong id="checkoutSubtotal">29,99 lei</strong>
+      </div>
+      <div class="row">
+        <span class="small">TVA inclus</span>
+        <strong id="checkoutVat">Inclus</strong>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <strong>Total</strong>
+        <strong id="checkoutTotal">29,99 lei</strong>
+      </div>
+      <p class="small" style="margin-top:14px">Abonament cu reînnoire lunară în cadrul simulării. Poți consulta oricând condițiile de anulare.</p>
+    </div>
+  </div>
+
+  <div class="card consent-card" style="margin-top:18px">
+    <h2>Acorduri și confirmări</h2>
+    <p class="small">Te rugăm să citești documentele înainte de a continua.</p>
+
+    <label class="consent-row">
+      <input type="checkbox" id="consentTerms">
+      <span>Am citit și accept <a href="#" onclick="showPage('terms');return false">Termenii și condițiile</a>.</span>
+    </label>
+    <label class="consent-row">
+      <input type="checkbox" id="consentPrivacy">
+      <span>Am citit <a href="#" onclick="showPage('privacy');return false">Politica de confidențialitate</a> și am luat la cunoștință modul de prelucrare a datelor.</span>
+    </label>
+    <label class="consent-row">
+      <input type="checkbox" id="consentRecurring">
+      <span>Confirm că am înțeles condițiile abonamentului și reînnoirea lunară simulată.</span>
+    </label>
+    <label class="consent-row">
+      <input type="checkbox" id="consentMarketing">
+      <span>Doresc să primesc noutăți și oferte DreamLab. (Opțional)</span>
+    </label>
+
+    <button class="primary" style="margin-top:20px" onclick="processDemoCheckout()">Confirmă și continuă</button>
+    <button class="ghost" onclick="showPage('plans')">Înapoi la planuri</button>
+  </div>
+</section>
+
+<!-- ORDER CONFIRMATION -->
+<section class="page" id="orderConfirmation">
+  <div class="confirmation-panel">
+    <div class="confirmation-symbol">✓</div>
+    <span class="eyebrow">DREAMLAB MEMBERSHIP</span>
+    <h1>Comanda ta este confirmată</h1>
+    <p class="subtitle">Ai finalizat pașii de activare pentru abonamentul selectat.</p>
+    <div class="card">
+      <div class="row"><span class="small">Număr comandă</span><strong id="confirmationOrderId">DL-000000</strong></div>
+      <div class="row"><span class="small">Plan</span><strong id="confirmationPlan">Plus</strong></div>
+      <div class="row"><span class="small">Valoare</span><strong id="confirmationAmount">29,99 lei</strong></div>
+      <div class="row"><span class="small">Metodă</span><strong id="confirmationMethod">Card</strong></div>
+      <div class="row"><span class="small">Data</span><strong id="confirmationDate">—</strong></div>
+      <div class="divider"></div>
+      <p class="small">Confirmare demonstrativă. Nu a fost efectuată nicio debitare bancară.</p>
+    </div>
+    <button class="primary" onclick="showPage('subscription')">Gestionează abonamentul</button>
+    <button class="secondary" onclick="showPage('home')">Înapoi la DreamLab</button>
+  </div>
+</section>
+
+<!-- SUBSCRIPTION MANAGEMENT -->
+<section class="page" id="subscription">
+  <div class="eyebrow">DREAMLAB ACCOUNT CENTER</div>
+  <h1>Administrarea abonamentului</h1>
+  <p class="subtitle">Gestionează planul activ, consultă istoricul și accesează opțiunile contului tău.</p>
+
+  <div class="card" style="margin-top:25px">
+    <div class="row">
+      <div>
+        <span class="eyebrow">PLANUL TĂU</span>
+        <h2 id="managePlanName">Free</h2>
+        <p class="small" id="managePlanPrice">0 lei / lună</p>
+      </div>
+      <span class="pill" id="managePlanStatus">ACTIV</span>
+    </div>
+    <div class="divider"></div>
+    <div class="row"><span class="small">Data activării</span><strong id="manageStartDate">—</strong></div>
+    <div class="row"><span class="small">Următoarea reînnoire</span><strong id="manageRenewalDate">—</strong></div>
+    <div class="row"><span class="small">Metodă de plată</span><strong id="managePaymentMethod">—</strong></div>
+    <div class="row" style="flex-wrap:wrap;margin-top:18px">
+      <button class="primary" onclick="showPage('plans')">Schimbă planul</button>
+      <button class="secondary" onclick="showPage('billingHistory')">Istoric comenzi</button>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <div class="card">
+      <h3>Modificarea abonamentului</h3>
+      <p class="small">Poți consulta celelalte planuri și selecta o altă experiență.</p>
+      <button class="ghost" onclick="showPage('plans')">Vezi planurile ↗</button>
+    </div>
+    <div class="card">
+      <h3>Anularea abonamentului</h3>
+      <p class="small">Consultă informațiile privind încetarea abonamentului.</p>
+      <button class="ghost" onclick="showPage('cancelSubscription')">Opțiuni de anulare ↗</button>
+    </div>
+    <div class="card">
+      <h3>Rambursări</h3>
+      <p class="small">Consultă condițiile și trimite o solicitare.</p>
+      <button class="ghost" onclick="showPage('refund')">Solicită rambursare ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- CANCELLATION -->
+<section class="page" id="cancelSubscription">
+  <div class="eyebrow">DREAMLAB MEMBERSHIP</div>
+  <h1>Anularea abonamentului</h1>
+  <p class="subtitle">Ne pare rău că te gândești să renunți. Înainte de confirmare, consultă informațiile de mai jos.</p>
+
+  <div class="card" style="margin-top:25px">
+    <h2>Ce se întâmplă după anulare?</h2>
+    <ul class="subscription-features">
+      <li>Abonamentul nu va mai fi reînnoit în cadrul simulării.</li>
+      <li>Accesul la funcțiile planului va fi actualizat conform stării abonamentului.</li>
+      <li>Vei putea continua să folosești funcțiile disponibile în planul Free.</li>
+      <li>Poți consulta politica de rambursare separat.</li>
+    </ul>
+    <div class="field">
+      <label for="cancelReason">De ce dorești să anulezi?</label>
+      <select id="cancelReason">
+        <option value="">Selectează un motiv</option>
+        <option value="Prețul abonamentului">Prețul abonamentului</option>
+        <option value="Nu folosesc suficient serviciul">Nu folosesc suficient serviciul</option>
+        <option value="Am întâmpinat probleme">Am întâmpinat probleme</option>
+        <option value="Am ales alt serviciu">Am ales alt serviciu</option>
+        <option value="Alt motiv">Alt motiv</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cancelFeedback">Alte observații (opțional)</label>
+      <textarea id="cancelFeedback" placeholder="Spune-ne cum am putea îmbunătăți experiența..."></textarea>
+    </div>
+    <button class="primary" onclick="confirmCancellation()">Confirmă anularea</button>
+    <button class="ghost" onclick="showPage('subscription')">Păstrează abonamentul</button>
+  </div>
+</section>
+
+<!-- REFUND -->
+<section class="page" id="refund">
+  <div class="eyebrow">DREAMLAB CUSTOMER CARE</div>
+  <h1>Solicitare de rambursare</h1>
+  <p class="subtitle">Completează formularul pentru a înregistra o solicitare și pentru a consulta condițiile aplicabile.</p>
+
+  <div class="card" style="margin-top:25px">
+    <h2>Detaliile solicitării</h2>
+    <div class="field">
+      <label for="refundOrder">Numărul comenzii</label>
+      <input id="refundOrder" placeholder="Ex: DL-123456">
+    </div>
+    <div class="field">
+      <label for="refundReason">Motivul solicitării</label>
+      <select id="refundReason">
+        <option value="">Selectează un motiv</option>
+        <option>Achiziție accidentală</option>
+        <option>Nu doresc continuarea abonamentului</option>
+        <option>Problemă tehnică</option>
+        <option>Serviciul nu corespunde așteptărilor</option>
+        <option>Alt motiv</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="refundDetails">Descriere</label>
+      <textarea id="refundDetails" placeholder="Descrie situația și motivul solicitării..."></textarea>
+    </div>
+    <label class="consent-row">
+      <input type="checkbox" id="refundPolicyConsent">
+      <span>Am consultat <a href="#" onclick="showPage('refundPolicy');return false">Politica de rambursare</a>.</span>
+    </label>
+    <button class="primary" onclick="submitRefundRequest()">Trimite solicitarea</button>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Ai nevoie de ajutor?</h3>
+    <p class="small">Consultă secțiunea de asistență sau documentele DreamLab pentru informații suplimentare.</p>
+    <button class="ghost" onclick="showPage('terms')">Termeni și condiții ↗</button>
+  </div>
+</section>
+
+<!-- BILLING HISTORY -->
+<section class="page" id="billingHistory">
+  <div class="eyebrow">DREAMLAB ACCOUNT CENTER</div>
+  <h1>Istoric comenzi</h1>
+  <p class="subtitle">Consultă comenzile și confirmările asociate contului tău.</p>
+  <div class="card" style="margin-top:25px" id="billingHistoryList">
+    <div class="empty">Nu există comenzi înregistrate.</div>
+  </div>
+</section>
+
+<!-- PRIVACY POLICY -->
+<section class="page legal-page" id="privacy">
+  <div class="eyebrow">DREAMLAB LEGAL</div>
+  <h1>Politica de confidențialitate</h1>
+  <p class="small">Ultima actualizare: decembrie 2026</p>
+  <div class="card legal-content">
+    <h2>1. Introducere</h2>
+    <p>DreamLab respectă confidențialitatea utilizatorilor și urmărește să gestioneze responsabil informațiile furnizate în cadrul platformei.</p>
+
+    <h2>2. Date care pot fi prelucrate</h2>
+    <p>În funcție de funcțiile utilizate, pot fi prelucrate informații precum numele afișat, adresa de e-mail, preferințele contului, conținutul introdus în jurnal și informațiile asociate utilizării platformei.</p>
+
+    <h2>3. Scopurile prelucrării</h2>
+    <p>Datele pot fi utilizate pentru administrarea contului, personalizarea experienței, furnizarea funcțiilor solicitate, gestionarea abonamentelor și îmbunătățirea serviciilor.</p>
+
+    <h2>4. Jurnalul personal</h2>
+    <p>Însemnările din jurnal reprezintă conținut personal. Utilizatorii trebuie să poată controla informațiile pe care aleg să le salveze și să le distribuie.</p>
+
+    <h2>5. Securitatea datelor</h2>
+    <p>Platformele care prelucrează date personale trebuie să adopte măsuri tehnice și organizatorice adecvate pentru protejarea acestora.</p>
+
+    <h2>6. Drepturile utilizatorilor</h2>
+    <p>În condițiile legislației aplicabile, utilizatorii pot solicita accesul la date, rectificarea, ștergerea, restricționarea prelucrării sau exercitarea altor drepturi prevăzute de lege.</p>
+
+    <h2>7. Contact</h2>
+    <p>Pentru întrebări privind confidențialitatea, utilizatorii pot contacta echipa DreamLab prin canalul de asistență al platformei.</p>
+  </div>
+  <button class="secondary" onclick="showPage('checkout')">Înapoi la checkout</button>
+</section>
+
+<!-- TERMS -->
+<section class="page legal-page" id="terms">
+  <div class="eyebrow">DREAMLAB LEGAL</div>
+  <h1>Termeni și condiții</h1>
+  <p class="small">Ultima actualizare: decembrie 2026</p>
+  <div class="card legal-content">
+    <h2>1. Despre platformă</h2>
+    <p>DreamLab este o platformă digitală dedicată explorării, organizării și personalizării experiențelor inspirate de vise.</p>
+
+    <h2>2. Contul utilizatorului</h2>
+    <p>Utilizatorul este responsabil pentru corectitudinea informațiilor introduse și pentru păstrarea confidențialității datelor de acces.</p>
+
+    <h2>3. Planuri și abonamente</h2>
+    <p>Platforma poate pune la dispoziție mai multe niveluri de acces, cu funcționalități și prețuri distincte. Caracteristicile și condițiile fiecărui plan sunt prezentate înainte de alegere.</p>
+
+    <h2>4. Reînnoire și anulare</h2>
+    <p>Condițiile de reînnoire, modificare și încetare a abonamentului trebuie prezentate clar înainte de confirmarea unei comenzi. Utilizatorii pot accesa secțiunea de administrare pentru a consulta opțiunile disponibile.</p>
+
+    <h2>5. Conținutul utilizatorului</h2>
+    <p>Utilizatorul păstrează responsabilitatea asupra conținutului introdus și asupra informațiilor pe care alege să le distribuie.</p>
+
+    <h2>6. Utilizare responsabilă</h2>
+    <p>Platforma trebuie utilizată în mod legal și fără a afecta drepturile altor utilizatori sau funcționarea serviciilor.</p>
+
+    <h2>7. Modificări</h2>
+    <p>Termenii pot fi actualizați. Versiunea aplicabilă trebuie pusă la dispoziția utilizatorilor înainte de utilizarea serviciilor relevante.</p>
+  </div>
+  <button class="secondary" onclick="showPage('profile')">Înapoi la profil</button>
+</section>
+
+<!-- REFUND POLICY -->
+<section class="page legal-page" id="refundPolicy">
+  <div class="eyebrow">DREAMLAB LEGAL</div>
+  <h1>Politica de rambursare</h1>
+  <p class="small">Ultima actualizare: decembrie 2026</p>
+  <div class="card legal-content">
+    <h2>1. Scop</h2>
+    <p>Această politică descrie modul în care sunt analizate solicitările de rambursare asociate abonamentelor DreamLab.</p>
+
+    <h2>2. Depunerea unei solicitări</h2>
+    <p>Utilizatorii pot transmite o solicitare prin formularul dedicat, indicând comanda și motivul cererii.</p>
+
+    <h2>3. Analizarea solicitărilor</h2>
+    <p>Fiecare solicitare trebuie analizată în raport cu condițiile contractuale, legislația aplicabilă și circumstanțele concrete ale achiziției.</p>
+
+    <h2>4. Drepturile consumatorilor</h2>
+    <p>Prezenta politică nu limitează drepturile obligatorii ale consumatorilor prevăzute de legislația aplicabilă, inclusiv normele privind contractele la distanță și conținutul digital.</p>
+
+    <h2>5. Anularea abonamentului</h2>
+    <p>Anularea reînnoirii și solicitarea unei rambursări sunt proceduri distincte. Anularea nu reprezintă automat aprobarea unei rambursări.</p>
+  </div>
+  <button class="secondary" onclick="showPage('refund')">Înapoi la solicitare</button>
+</section>
+
   
 <section class="page" id="favorites">
   <div class="eyebrow">COLECȚIA TA PERSONALĂ</div>
