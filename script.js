@@ -28,7 +28,177 @@ let libraryFavorites = readStorage(STORAGE.favorites, []);
 let currentDream = null;
 let connected = false;
 let activeMode = 'Standard Mode';
+/* DREAM CALENDAR */
 
+let calendarDate = new Date();
+let selectedCalendarDate = getLocalDateString(new Date());
+
+function getLocalDateString(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function getJournalDate(entry) {
+  if (entry.dateISO) return entry.dateISO;
+
+  // Pentru însemnările vechi folosim data salvării din ID.
+  if (entry.id && Number.isFinite(Number(entry.id))) {
+    return getLocalDateString(new Date(Number(entry.id)));
+  }
+
+  return null;
+}
+
+function changeCalendarMonth(direction) {
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth() + direction,
+    1
+  );
+
+  renderCalendar();
+}
+
+function selectCalendarDay(date) {
+  selectedCalendarDate = date;
+
+  const input = document.getElementById('calendarEntryDate');
+  if (input) input.value = date;
+
+  renderCalendar();
+  renderCalendarEntries();
+}
+
+function renderCalendar() {
+  const daysContainer = document.getElementById('calendarDays');
+  const monthLabel = document.getElementById('calendarMonthLabel');
+
+  if (!daysContainer || !monthLabel) return;
+
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  monthLabel.textContent = calendarDate.toLocaleDateString('ro-RO', {
+    month: 'long',
+    year: 'numeric'
+  });
+
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Calendarul începe cu luni.
+  const startOffset = (firstDay.getDay() + 6) % 7;
+
+  const today = getLocalDateString(new Date());
+
+  const datesWithEntries = new Set(
+    journals.map(getJournalDate).filter(Boolean)
+  );
+
+  let html = '';
+
+  for (let i = 0; i < startOffset; i++) {
+    html += '<div class="calendar-day empty-day" aria-hidden="true"></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = getLocalDateString(new Date(year, month, day));
+    const isToday = date === today;
+    const isSelected = date === selectedCalendarDate;
+    const hasEntry = datesWithEntries.has(date);
+
+    const classes = [
+      'calendar-day',
+      isToday ? 'today' : '',
+      isSelected ? 'selected' : '',
+      hasEntry ? 'has-entry' : ''
+    ].filter(Boolean).join(' ');
+
+    html += `
+      <button
+        type="button"
+        class="${classes}"
+        onclick="selectCalendarDay('${date}')"
+        aria-label="${day}"
+        aria-pressed="${isSelected}"
+        title="${hasEntry ? 'Ai însemnări în această zi' : 'Selectează ziua'}"
+      >${day}</button>
+    `;
+  }
+
+  daysContainer.innerHTML = html;
+  renderCalendarEntries();
+}
+
+function renderCalendarEntries() {
+  const dateLabel = document.getElementById('calendarSelectedDate');
+  const container = document.getElementById('calendarDayEntries');
+
+  if (!dateLabel || !container) return;
+
+  const date = new Date(selectedCalendarDate + 'T12:00:00');
+
+  dateLabel.textContent = date.toLocaleDateString('ro-RO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  const entries = journals.filter(
+    entry => getJournalDate(entry) === selectedCalendarDate
+  );
+
+  container.innerHTML = entries.length
+    ? entries.map(entry => `
+        <div class="calendar-entry">
+          <h3>${escapeHTML(entry.title)}</h3>
+          <p>${escapeHTML(entry.body)}</p>
+          <button
+            class="ghost"
+            type="button"
+            onclick="deleteJournal(${Number(entry.id)})"
+          >Șterge însemnarea</button>
+        </div>
+      `).join('')
+    : '<div class="empty">Nu ai însemnări salvate în această zi.</div>';
+}
+
+function saveCalendarJournal() {
+  const date = document.getElementById('calendarEntryDate')?.value || '';
+  const title = document.getElementById('calendarEntryTitle')?.value.trim() || '';
+  const body = document.getElementById('calendarEntryText')?.value.trim() || '';
+
+  if (!date || !title || !body) {
+    notify('Completează data, titlul și însemnarea.');
+    return;
+  }
+
+  const entry = {
+    id: Date.now(),
+    title,
+    body,
+    date: new Date(date + 'T12:00:00').toLocaleString('ro-RO'),
+    dateISO: date
+  };
+
+  journals.unshift(entry);
+
+  if (persist(STORAGE.journal, journals)) {
+    document.getElementById('calendarEntryTitle').value = '';
+    document.getElementById('calendarEntryText').value = '';
+
+    selectedCalendarDate = date;
+    calendarDate = new Date(date + 'T12:00:00');
+
+    renderJournals();
+    renderCalendar();
+    notify('Însemnarea a fost salvată în jurnal și calendar.');
+  } else {
+    journals = journals.filter(item => item.id !== entry.id);
+  }
+}
 const books = [
   { title:'Mândrie și prejudecată', author:'Jane Austen', genre:'romance', label:'Romance', year:1813, description:'O poveste despre iubire, orgoliu și alegeri care schimbă destine.', cover:'cover-rose', search:'mandrie prejudecata jane austen romance clasic iubire' },
   { title:'Crimă și pedeapsă', author:'F. M. Dostoievski', genre:'classic', label:'Psihologic', year:1866, description:'O explorare profundă a conștiinței, vinovăției și naturii umane.', cover:'cover-night', search:'crima pedeapsa dostoevsky dostoevski psihologic clasic' },
@@ -140,7 +310,14 @@ function showPage(id) {
 
   if (id === 'mydreams' || id === 'home') renderDreams();
   if (id === 'journal') renderJournals();
+if (id === 'calendar') {
+  renderCalendar();
 
+  const dateInput = document.getElementById('calendarEntryDate');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = selectedCalendarDate;
+  }
+}
   // PAGINA FAVORITE
   if (id === 'favorites') renderFavorites();
 
@@ -359,6 +536,7 @@ function createTogether() {
 }
 
 /* JURNAL */
+
 function saveJournal() {
   const title = document.getElementById('journalTitle')?.value.trim() || '';
   const body = document.getElementById('journalText')?.value.trim() || '';
@@ -368,13 +546,27 @@ function saveJournal() {
     return;
   }
 
-  journals.unshift({ id: Date.now(), title, body, date: new Date().toLocaleString('ro-RO') });
+  const now = new Date();
+
+  const entry = {
+    id: Date.now(),
+    title,
+    body,
+    date: now.toLocaleString('ro-RO'),
+    dateISO: getLocalDateString(now)
+  };
+
+  journals.unshift(entry);
 
   if (persist(STORAGE.journal, journals)) {
     document.getElementById('journalTitle').value = '';
     document.getElementById('journalText').value = '';
+
     renderJournals();
+    renderCalendar();
     notify('Însemnarea a fost salvată.');
+  } else {
+    journals = journals.filter(item => item.id !== entry.id);
   }
 }
 
@@ -383,17 +575,32 @@ function renderJournals() {
   if (!container) return;
 
   container.innerHTML = journals.length
-    ? journals.map(j => `<div class="list-item"><div class="row"><h3>${escapeHTML(j.title)}</h3><span class="small">${escapeHTML(j.date)}</span></div><p class="subtitle">${escapeHTML(j.body)}</p><button class="ghost" onclick="deleteJournal(${Number(j.id)})">Șterge</button></div>`).join('')
+    ? journals.map(j => `
+        <div class="list-item">
+          <div class="row">
+            <h3>${escapeHTML(j.title)}</h3>
+            <span class="small">${escapeHTML(j.date)}</span>
+          </div>
+          <p class="subtitle">${escapeHTML(j.body)}</p>
+          <button class="ghost" onclick="deleteJournal(${Number(j.id)})">Șterge</button>
+        </div>
+      `).join('')
     : '<div class="empty">Jurnalul tău privat este gol.</div>';
 }
 
 function deleteJournal(id) {
   if (!confirm('Sigur vrei să ștergi această însemnare?')) return;
 
+  const previousJournals = journals;
   journals = journals.filter(item => Number(item.id) !== Number(id));
-  persist(STORAGE.journal, journals);
-  renderJournals();
-  notify('Însemnarea a fost ștearsă.');
+
+  if (persist(STORAGE.journal, journals)) {
+    renderJournals();
+    renderCalendar();
+    notify('Însemnarea a fost ștearsă.');
+  } else {
+    journals = previousJournals;
+  }
 }
 
 /* BIBLIOTECI: CĂRȚI ȘI FILME */
